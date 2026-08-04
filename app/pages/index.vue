@@ -18,18 +18,18 @@ const stats = [
   { value: "1", label: "obsesión: simplificar lo complejo" },
 ]
 
-const skillFilters = ["Todos", "Full stack", "Automatización & IA", "Integraciones", "Infraestructura"]
+const skillFilters = ["Todos", "Full stack", "Automatización e IA", "Integraciones", "Infraestructura"]
 const activeSkillFilter = ref("Todos")
 
 const skills: Skill[] = [
   { name: "C# + .NET", description: "APIs RESTful, servicios backend y reglas de negocio para entornos empresariales.", group: "Full stack", icon: "ph:brackets-curly-bold" },
-  { name: "Vue + Nuxt", description: "Interfaces SPA, webs corporativas y canales digitales responsivos.", group: "Full stack", icon: "ph:browser-bold" },
+  { name: "Vue + Nuxt", description: "Interfaces SPA, sitios corporativos y canales digitales responsivos.", group: "Full stack", icon: "ph:browser-bold" },
   { name: "TypeScript", description: "Arquitecturas frontend mantenibles y contratos claros entre capas.", group: "Full stack", icon: "ph:code-bold" },
   { name: "SQL Server", description: "Consulta, registro y procesamiento de información financiera.", group: "Full stack", icon: "ph:database-bold" },
-  { name: "n8n + Power Automate", description: "Workflows operativos que reducen tareas repetitivas y tiempos de respuesta.", group: "Automatización & IA", icon: "ph:flow-arrow-bold" },
-  { name: "Ollama + LLMs", description: "Modelos locales con Gemma, Mistral, DeepSeek y GPT-OSS.", group: "Automatización & IA", icon: "ph:brain-bold" },
-  { name: "Agentes inteligentes", description: "Lectura, interpretación y acción sobre correos, datos y solicitudes.", group: "Automatización & IA", icon: "ph:robot-bold" },
-  { name: "Whisper + bots", description: "Transcripción de audio y atención continua conectada a sistemas empresariales.", group: "Automatización & IA", icon: "ph:microphone-stage-bold" },
+  { name: "n8n + Power Automate", description: "Workflows operativos que reducen tareas repetitivas y tiempos de respuesta.", group: "Automatización e IA", icon: "ph:flow-arrow-bold" },
+  { name: "Ollama + LLMs", description: "Modelos locales con Gemma, Mistral, DeepSeek y GPT-OSS.", group: "Automatización e IA", icon: "ph:brain-bold" },
+  { name: "Agentes inteligentes", description: "Lectura, interpretación y acción sobre correos, datos y solicitudes.", group: "Automatización e IA", icon: "ph:robot-bold" },
+  { name: "Whisper + bots", description: "Transcripción de audio y atención continua conectada a sistemas empresariales.", group: "Automatización e IA", icon: "ph:microphone-stage-bold" },
   { name: "APIs + Webhooks", description: "Integraciones entre sistemas internos, proveedores y plataformas financieras.", group: "Integraciones", icon: "ph:plugs-connected-bold" },
   { name: "Core Bancario", description: "Endpoints Denarius para consulta, validación y procesamiento transaccional.", group: "Integraciones", icon: "ph:bank-bold" },
   { name: "Identidad + biometría", description: "Active Directory, huella dactilar y reconocimiento facial.", group: "Integraciones", icon: "ph:fingerprint-bold" },
@@ -50,7 +50,7 @@ const focusAreas = [
 ]
 
 const projects = [
-  { id: "credit", index: "01", title: "Sistema de crédito digital", description: "Solución integral para gestionar crédito digital: interfaces web y móviles, reglas de negocio, validaciones, consumo de APIs e integración con servicios financieros.", tags: ["Web + mobile", "Reglas de negocio", "APIs", "Fintech"] },
+  { id: "credit", index: "01", title: "Sistema de crédito digital", description: "Solución integral para gestionar crédito digital: interfaces web y móviles, reglas de negocio, validaciones, consumo de APIs e integración con servicios financieros.", tags: ["Web + móvil", "Reglas de negocio", "APIs", "Fintech"] },
   { id: "core", index: "02", title: "Integración con Core Bancario Denarius", description: "APIs y endpoints para comunicar aplicaciones empresariales con el Core Bancario, facilitando consultas, validaciones y procesamiento de información transaccional.", tags: ["ASP.NET", ".NET Core", "REST", "Denarius"] },
   { id: "mail", index: "03", title: "Automatización inteligente de correos", description: "Workflows con n8n y agentes de IA para detectar, leer, interpretar y procesar correos, generar notificaciones y ejecutar acciones automáticas.", tags: ["n8n", "Agentes IA", "Telegram", "Webhooks"] },
   { id: "local-ai", index: "04", title: "Plataforma de IA autohospedada", description: "Infraestructura local de modelos de lenguaje con Ollama para automatización, análisis de información y protección de datos corporativos.", tags: ["Ollama", "Gemma", "Mistral", "DeepSeek"] },
@@ -66,7 +66,26 @@ const timeline = [
 ]
 
 const toolkit = [
-  { name: "C#", icon: "ph:brackets-curly-bold" }, { name: ".NET / ASP.NET", icon: "ph:terminal-window-bold" }, { name: "JavaScript", icon: "ph:file-js-bold" }, { name: "TypeScript", icon: "ph:code-bold" }, { name: "Vue.js", icon: "ph:browser-bold" }, { name: "Nuxt", icon: "ph:stack-bold" }, { name: "SQL Server", icon: "ph:database-bold" }, { name: "Docker", icon: "ph:cube-bold" }, { name: "n8n", icon: "ph:flow-arrow-bold" }, { name: "Power Automate", icon: "ph:lightning-bold" }, { name: "Ollama", icon: "ph:brain-bold" }, { name: "Whisper", icon: "ph:waveform-bold" }, { name: "Chatwoot", icon: "ph:chat-circle-dots-bold" }, { name: "Evolution API", icon: "ph:arrows-left-right-bold" }, { name: "Vapi", icon: "ph:phone-call-bold" }, { name: "GLPI", icon: "ph:ticket-bold" }, { name: "IIS", icon: "ph:hard-drives-bold" }, { name: "Git / GitHub", icon: "ph:git-branch-bold" }, { name: "Azure DevOps", icon: "ph:infinity-bold" }, { name: "Active Directory", icon: "ph:identification-card-bold" },
+  { name: "C#", icon: "ph:brackets-curly-bold" },
+  { name: ".NET / ASP.NET", icon: "ph:terminal-window-bold" },
+  { name: "JavaScript", icon: "ph:file-js-bold" },
+  { name: "TypeScript", icon: "ph:code-bold" },
+  { name: "Vue.js", icon: "ph:browser-bold" },
+  { name: "Nuxt", icon: "ph:stack-bold" },
+  { name: "SQL Server", icon: "ph:database-bold" },
+  { name: "Docker", icon: "ph:cube-bold" },
+  { name: "n8n", icon: "ph:flow-arrow-bold" },
+  { name: "Power Automate", icon: "ph:lightning-bold" },
+  { name: "Ollama", icon: "ph:brain-bold" },
+  { name: "Whisper", icon: "ph:waveform-bold" },
+  { name: "Chatwoot", icon: "ph:chat-circle-dots-bold" },
+  { name: "Evolution API", icon: "ph:arrows-left-right-bold" },
+  { name: "Vapi", icon: "ph:phone-call-bold" },
+  { name: "GLPI", icon: "ph:ticket-bold" },
+  { name: "IIS", icon: "ph:hard-drives-bold" },
+  { name: "Git / GitHub", icon: "ph:git-branch-bold" },
+  { name: "Azure DevOps", icon: "ph:infinity-bold" },
+  { name: "Active Directory", icon: "ph:identification-card-bold" },
 ]
 
 const copied = ref(false)
@@ -98,22 +117,22 @@ const copySummary = async () => {
           <div class="hero-proof" aria-label="Resumen profesional">
             <div class="proof-item"><span class="status-dot" aria-hidden="true" /><span><strong>11+</strong>años de experiencia</span></div>
             <div class="proof-item"><Icon name="ph:map-pin-line-bold" aria-hidden="true" /><span><strong>EC</strong>base en Ecuador</span></div>
-            <div class="proof-item"><Icon name="ph:circles-four-bold" aria-hidden="true" /><span><strong>360°</strong>visión end to end</span></div>
+            <div class="proof-item"><Icon name="ph:circles-four-bold" aria-hidden="true" /><span><strong>360°</strong>visión de punta a punta</span></div>
           </div>
         </div>
 
         <div class="hero-console" aria-label="Resumen visual de capacidades">
-          <div class="console-top"><div class="console-dots" aria-hidden="true"><i /><i /><i /></div><span class="console-path">portfolio.system / signals</span></div>
+          <div class="console-top"><div class="console-dots" aria-hidden="true"><i /><i /><i /></div><span class="console-path">portafolio.sistema / señales</span></div>
           <div class="console-body">
             <p class="console-label">// perfil profesional</p>
             <p class="console-title">software con <em>contexto</em>, no solo código.</p>
             <div class="console-stack">
-              <div class="console-row"><span>focus_01</span><strong>Transaccional</strong><span class="row-value">+11y</span></div>
-              <div class="console-row"><span>focus_02</span><strong>Automatización</strong><span class="row-value">n8n</span></div>
-              <div class="console-row"><span>focus_03</span><strong>Inteligencia artificial</strong><span class="row-value">local</span></div>
-              <div class="console-row"><span>focus_04</span><strong>Integraciones</strong><span class="row-value">API</span></div>
+              <div class="console-row"><span>eje_01</span><strong>Transaccional</strong><span class="row-value">+11a</span></div>
+              <div class="console-row"><span>eje_02</span><strong>Automatización</strong><span class="row-value">n8n</span></div>
+              <div class="console-row"><span>eje_03</span><strong>Inteligencia artificial</strong><span class="row-value">local</span></div>
+              <div class="console-row"><span>eje_04</span><strong>Integraciones</strong><span class="row-value">API</span></div>
             </div>
-            <div class="console-foot"><span>status: operational</span><span>● building next</span></div>
+            <div class="console-foot"><span>estado: operativo</span><span>● construyendo lo siguiente</span></div>
           </div>
         </div>
       </div>
@@ -169,11 +188,28 @@ const copySummary = async () => {
     </section>
 
     <section class="section section-dark" aria-labelledby="toolkit-title">
-      <div class="container toolkit-layout"><div class="toolkit-copy"><p class="section-kicker">06 · stack</p><h2 id="toolkit-title">Tecnologías que <span>conozco de verdad.</span></h2><p>No es una lista de moda: son herramientas con las que he diseñado, integrado, desplegado, depurado y mantenido soluciones empresariales.</p><span class="toolkit-note"><Icon name="ph:arrow-down-right-bold" aria-hidden="true" /> Explora el contexto de cada una en las especialidades</span></div><div class="toolkit-grid"><span v-for="tool in toolkit" :key="tool.name" class="tool-chip"><Icon :name="tool.icon" aria-hidden="true" />{{ tool.name }}</span></div></div>
+      <div class="container toolkit-layout"><div class="toolkit-copy"><p class="section-kicker">06 · tecnologías</p><h2 id="toolkit-title">Tecnologías que <span>conozco de verdad.</span></h2><p>No es una lista de moda: son herramientas con las que he diseñado, integrado, desplegado, depurado y mantenido soluciones empresariales.</p><span class="toolkit-note"><Icon name="ph:arrow-down-right-bold" aria-hidden="true" /> Explora el contexto de cada una en las especialidades</span></div><div class="toolkit-grid"><span v-for="tool in toolkit" :key="tool.name" class="tool-chip"><Icon :name="tool.icon" aria-hidden="true" />{{ tool.name }}</span></div></div>
     </section>
 
     <section id="contacto" class="contact-section" aria-labelledby="contact-title">
-      <div class="container contact-box"><div><p class="section-kicker">07 · contacto</p><h2 id="contact-title">¿Qué sistema podemos hacer <em>más inteligente?</em></h2><p class="contact-copy">Si el reto cruza software, operación, integración o IA, conversemos. Puedo ayudarte a aterrizar el problema, identificar el camino y construir una solución que se pueda sostener.</p></div><div class="contact-action"><button class="copy-button" type="button" @click="copySummary"><Icon :name="copied ? 'ph:check-bold' : 'ph:copy-bold'" aria-hidden="true" />{{ copied ? 'Resumen copiado' : 'Copiar mi resumen' }}</button><span class="copy-status" aria-live="polite">{{ copied ? 'Listo para compartir.' : 'Una síntesis de mi perfil en tu portapapeles.' }}</span></div></div>
+      <div class="container contact-box">
+        <div>
+          <p class="section-kicker">07 · contacto</p>
+          <h2 id="contact-title">¿Qué sistema podemos hacer <em>más inteligente?</em></h2>
+          <p class="contact-copy">Si el reto cruza software, operación, integración o IA, conversemos. Puedo ayudarte a aterrizar el problema, identificar el camino y construir una solución que se pueda sostener.</p>
+        </div>
+        <div class="contact-action">
+          <div class="contact-details" aria-label="Datos de contacto">
+            <span class="contact-label">Correo profesional</span>
+            <a class="contact-link" href="mailto:afyambaa@outlook.com">afyambaa@outlook.com <Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
+            <span class="contact-label">Ubicación</span>
+            <span class="contact-value">Ecuador · disponible para proyectos de software, automatización e IA.</span>
+          </div>
+          <a class="email-button" href="mailto:afyambaa@outlook.com"><Icon name="ph:envelope-simple-bold" aria-hidden="true" /> Escribir por correo</a>
+          <button class="copy-button" type="button" @click="copySummary"><Icon :name="copied ? 'ph:check-bold' : 'ph:copy-bold'" aria-hidden="true" />{{ copied ? 'Resumen copiado' : 'Copiar mi resumen' }}</button>
+          <span class="copy-status" aria-live="polite">{{ copied ? 'Listo para compartir.' : 'Una síntesis de mi perfil en tu portapapeles.' }}</span>
+        </div>
+      </div>
     </section>
   </div>
 </template>

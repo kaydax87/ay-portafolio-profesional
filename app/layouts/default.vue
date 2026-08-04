@@ -2,6 +2,7 @@
 const route = useRoute()
 const menuOpen = ref(false)
 const isScrolled = ref(false)
+const isDark = ref(true)
 
 const navItems = [
   { label: "Sobre mí", href: "#sobre-mi" },
@@ -14,7 +15,20 @@ const updateScroll = () => {
   isScrolled.value = window.scrollY > 24
 }
 
+const applyTheme = () => {
+  document.documentElement.dataset.theme = isDark.value ? "dark" : "light"
+  document.documentElement.style.colorScheme = isDark.value ? "dark" : "light"
+}
+
+const toggleTheme = () => {
+  isDark.value = !isDark.value
+  applyTheme()
+  localStorage.setItem("portfolio-theme", isDark.value ? "dark" : "light")
+}
+
 onMounted(() => {
+  isDark.value = localStorage.getItem("portfolio-theme") !== "light"
+  applyTheme()
   updateScroll()
   window.addEventListener("scroll", updateScroll, { passive: true })
 })
@@ -44,10 +58,24 @@ watch(() => route.hash, () => {
           <a v-for="item in navItems" :key="item.href" :href="`/${item.href}`">{{ item.label }}</a>
         </div>
 
-        <a class="nav-cta" href="/#contacto">
-          <span>Hablemos</span>
-          <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
-        </a>
+        <div class="nav-actions">
+          <button
+            class="theme-toggle"
+            type="button"
+            :aria-pressed="isDark"
+            :aria-label="isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+            :title="isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
+            @click="toggleTheme"
+          >
+            <Icon :name="isDark ? 'ph:sun-bold' : 'ph:moon-bold'" aria-hidden="true" />
+            <span class="sr-only">{{ isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro' }}</span>
+          </button>
+
+          <a class="nav-cta" href="/#contacto">
+            <span>Hablemos</span>
+            <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+          </a>
+        </div>
 
         <button
           class="menu-toggle"

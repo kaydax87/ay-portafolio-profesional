@@ -2,6 +2,7 @@ import tailwindcss from "@tailwindcss/vite"
 
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
+  buildDir: ".nuxt",
   ssr: true,
   devtools: { enabled: true },
   srcDir: "app",
@@ -14,7 +15,7 @@ export default defineNuxtConfig({
       meta: [
         { name: "description", content: "Portafolio profesional de un ingeniero de software especializado en sistemas transaccionales, automatización, integraciones e inteligencia artificial aplicada." },
         { name: "author", content: "Portafolio profesional" },
-        { name: "theme-color", content: "#0b0f1a" },
+        { name: "theme-color", content: "#07131f" },
         { property: "og:title", content: "Ingeniería de software | Portafolio profesional" },
         { property: "og:description", content: "Sistemas transaccionales, automatización, integraciones e IA aplicada." },
         { property: "og:type", content: "website" },
