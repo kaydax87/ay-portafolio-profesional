@@ -18,6 +18,8 @@ const svglLogos = {
   csharp: "https://svgl.app/library/csharp.svg",
   dotnet: "https://svgl.app/library/dotnet.svg",
   javascript: "https://svgl.app/library/javascript.svg",
+  yarn: "https://cdn.simpleicons.org/yarn/2C8EBB",
+  pnpm: "https://cdn.simpleicons.org/pnpm/F69220",
   typescript: "https://svgl.app/library/typescript.svg",
   vue: "https://svgl.app/library/vue.svg",
   nuxt: "https://svgl.app/library/nuxt.svg",
@@ -69,39 +71,41 @@ const heroBrands = [
 ]
 
 const carouselBrands = [
-  { name: "C#", logo: svglLogos.csharp },
-  { name: ".NET", logo: svglLogos.dotnet },
-  { name: "Vue", logo: svglLogos.vue },
-  { name: "Nuxt", logo: svglLogos.nuxt },
-  { name: "TypeScript", logo: svglLogos.typescript },
-  { name: "Tailwind CSS", logo: svglLogos.tailwind },
-  { name: "Vuetify", logo: svglLogos.vuetify },
-  { name: "Bootstrap", logo: svglLogos.bootstrap },
-  { name: "Docker", logo: svglLogos.docker },
-  { name: "n8n", logo: svglLogos.n8n },
-  { name: "Supabase", logo: svglLogos.supabase },
-  { name: "PostgreSQL", logo: svglLogos.postgresql },
-  { name: "Qdrant", logo: svglLogos.qdrant },
-  { name: "Codex", logo: svglLogos.codex },
-  { name: "Claude AI", logo: svglLogos.claude },
-  { name: "OpenCode", logo: svglLogos.opencode },
-  { name: "Cursor", logo: svglLogos.cursor },
-  { name: "Postman", logo: svglLogos.postman },
-  { name: "Apidog", logo: svglLogos.apidog },
-  { name: "Ollama", logo: svglLogos.ollama },
+  { name: "C#", logo: svglLogos.csharp, href: "https://learn.microsoft.com/dotnet/csharp/" },
+  { name: ".NET", logo: svglLogos.dotnet, href: "https://dotnet.microsoft.com/" },
+  { name: "JavaScript", logo: svglLogos.javascript, href: "https://developer.mozilla.org/docs/Web/JavaScript" },
+  { name: "TypeScript", logo: svglLogos.typescript, href: "https://www.typescriptlang.org/" },
+  { name: "Vue", logo: svglLogos.vue, href: "https://vuejs.org/" },
+  { name: "Nuxt", logo: svglLogos.nuxt, href: "https://nuxt.com/" },
+  { name: "Tailwind CSS", logo: svglLogos.tailwind, href: "https://tailwindcss.com/" },
+  { name: "Vuetify", logo: svglLogos.vuetify, href: "https://vuetifyjs.com/" },
+  { name: "Bootstrap", logo: svglLogos.bootstrap, href: "https://getbootstrap.com/" },
+  { name: "Yarn", logo: svglLogos.yarn, href: "https://yarnpkg.com/" },
+  { name: "pnpm", logo: svglLogos.pnpm, href: "https://pnpm.io/" },
+  { name: "Docker", logo: svglLogos.docker, href: "https://www.docker.com/" },
+  { name: "n8n", logo: svglLogos.n8n, href: "https://n8n.io/" },
+  { name: "Supabase", logo: svglLogos.supabase, href: "https://supabase.com/" },
+  { name: "PostgreSQL", logo: svglLogos.postgresql, href: "https://www.postgresql.org/" },
+  { name: "Qdrant", logo: svglLogos.qdrant, href: "https://qdrant.tech/" },
+  { name: "Codex", logo: svglLogos.codex, href: "https://openai.com/codex/" },
+  { name: "Claude AI", logo: svglLogos.claude, href: "https://www.anthropic.com/claude" },
+  { name: "OpenCode", logo: svglLogos.opencode, href: "https://opencode.ai/" },
+  { name: "Cursor", logo: svglLogos.cursor, href: "https://cursor.com/" },
+  { name: "Postman", logo: svglLogos.postman, href: "https://www.postman.com/" },
+  { name: "Apidog", logo: svglLogos.apidog, href: "https://apidog.com/" },
+  { name: "Ollama", logo: svglLogos.ollama, href: "https://ollama.com/" },
 ]
 
 const carouselLoop = [...carouselBrands, ...carouselBrands]
 
 const sectionLinks = [
   { number: "01", title: "Perfil personal", text: "La forma en que conecto negocio, operación y tecnología.", href: "#sobre-mi", icon: "ph:user-circle-bold" },
-  { number: "02", title: "Habilidades", text: "Las capacidades que uso para mover sistemas críticos.", href: "#especialidades", icon: "ph:lightning-bold" },
-  { number: "03", title: "Tecnologías", text: "El ecosistema con el que construyo, integro y mantengo.", href: "#tecnologias", icon: "ph:circles-three-plus-bold" },
-  { number: "04", title: "Proyectos", text: "Casos de crédito, IA, identidad y automatización.", href: "#proyectos", icon: "ph:stack-bold" },
-  { number: "05", title: "Experiencia", text: "Más de una década aprendiendo en producción.", href: "#trayectoria", icon: "ph:briefcase-bold" },
-  { number: "06", title: "Formación", text: "La base académica detrás de la práctica.", href: "#formacion", icon: "ph:graduation-cap-bold" },
-  { number: "07", title: "Referencias", text: "Experiencia verificable y referencias disponibles.", href: "#referencias", icon: "ph:seal-check-bold" },
-  { number: "08", title: "Intereses", text: "Las preguntas que guían lo que sigo construyendo.", href: "#intereses", icon: "ph:compass-tool-bold" },
+  { number: "02", title: "Tecnologías y habilidades", text: "Herramientas, experiencia aplicada y nivel de dominio.", href: "#tecnologias", icon: "ph:circles-three-plus-bold" },
+  { number: "03", title: "Proyectos", text: "Casos de crédito, IA, identidad y automatización.", href: "#proyectos", icon: "ph:stack-bold" },
+  { number: "04", title: "Experiencia", text: "Más de una década aprendiendo en producción.", href: "#trayectoria", icon: "ph:briefcase-bold" },
+  { number: "05", title: "Formación", text: "La base académica detrás de la práctica.", href: "#formacion", icon: "ph:graduation-cap-bold" },
+  { number: "06", title: "Referencias", text: "Experiencia verificable y referencias disponibles.", href: "#referencias", icon: "ph:seal-check-bold" },
+  { number: "07", title: "Intereses", text: "Las preguntas que guían lo que sigo construyendo.", href: "#intereses", icon: "ph:compass-tool-bold" },
 ]
 
 const isDarkTheme = ref(false)
@@ -232,6 +236,8 @@ const toolkit: Tool[] = [
   { name: ".NET / ASP.NET", icon: "ph:terminal-window-bold", group: "Construcción" },
   { name: "JavaScript", icon: "ph:file-js-bold", group: "Construcción" },
   { name: "TypeScript", icon: "ph:code-bold", group: "Construcción" },
+  { name: "Yarn", icon: "ph:package-bold", group: "Construcción", featured: true },
+  { name: "pnpm", icon: "ph:package-bold", group: "Construcción", featured: true },
   { name: "Vue.js", icon: "ph:browser-bold", group: "Construcción" },
   { name: "Nuxt", icon: "ph:stack-bold", group: "Construcción" },
   { name: "Tailwind CSS", icon: "ph:paint-brush-bold", group: "Construcción", featured: true },
@@ -304,6 +310,8 @@ const toolkitLevelMap: Record<string, KnowledgeLevel> = {
   ".NET / ASP.NET": "Avanzado",
   JavaScript: "Medio",
   TypeScript: "Básico",
+  Yarn: "Medio",
+  pnpm: "Medio",
   "Vue.js": "Avanzado",
   Nuxt: "Avanzado",
   "Tailwind CSS": "Básico",
@@ -376,6 +384,8 @@ const toolkitLogoMap: Record<string, BrandLogo> = {
   ".NET / ASP.NET": svglLogos.dotnet,
   JavaScript: svglLogos.javascript,
   TypeScript: svglLogos.typescript,
+  Yarn: svglLogos.yarn,
+  pnpm: svglLogos.pnpm,
   "Vue.js": svglLogos.vue,
   Nuxt: svglLogos.nuxt,
   "Tailwind CSS": svglLogos.tailwind,
@@ -403,7 +413,89 @@ const toolkitLogoMap: Record<string, BrandLogo> = {
   "Git / GitHub": svglLogos.git,
 }
 
-const toolkitWithLogos = toolkit.map((tool) => ({ ...tool, logo: toolkitLogoMap[tool.name], level: toolkitLevelMap[tool.name] ?? "Medio" }))
+const toolkitDescriptionMap: Record<string, string> = {
+  "C#": "Desarrollo de lógica de negocio, servicios backend y aplicaciones empresariales mantenibles.",
+  ".NET / ASP.NET": "Construcción de APIs RESTful, integraciones y plataformas transaccionales para producción.",
+  JavaScript: "Interactividad, lógica de interfaz e integración web tanto en cliente como en servidor.",
+  TypeScript: "Contratos claros y código frontend más seguro para proyectos que necesitan evolucionar.",
+  Yarn: "Gestión reproducible de dependencias, scripts y espacios de trabajo en proyectos JavaScript.",
+  pnpm: "Instalación eficiente de paquetes y administración de dependencias en proyectos modernos con Nuxt.",
+  "Vue.js": "Interfaces reactivas y componentes reutilizables para canales digitales claros y veloces.",
+  Nuxt: "Sitios y aplicaciones Vue con renderizado, estructura y experiencia de desarrollo listas para escalar.",
+  "Tailwind CSS": "Diseño de interfaces responsivas mediante utilidades y sistemas visuales consistentes.",
+  Vuetify: "Componentes completos para construir aplicaciones Vue empresariales con rapidez y coherencia.",
+  Bootstrap: "Maquetación responsiva y componentes probados para productos web de entrega ágil.",
+  "Visual Studio": "Entorno principal para desarrollar, depurar y mantener soluciones empresariales en .NET.",
+  "Visual Studio Professional": "Herramientas profesionales para diagnóstico, pruebas y evolución de soluciones complejas.",
+  "Visual Studio Code": "Edición, depuración y trabajo cotidiano con proyectos web, APIs y automatizaciones.",
+  Cursor: "Desarrollo asistido por IA para explorar bases de código y acelerar cambios con contexto.",
+  OpenCode: "Agente de programación desde terminal para investigar, construir y revisar soluciones.",
+  "SQL Server": "Consulta, registro y procesamiento confiable de información financiera y transaccional.",
+  PostgreSQL: "Modelado y operación de datos relacionales para productos, servicios y automatizaciones.",
+  "Oracle Database": "Procedimientos, funciones, paquetes y consultas PL/SQL en sistemas empresariales.",
+  Supabase: "Datos, autenticación y servicios backend para productos que requieren velocidad de entrega.",
+  Qdrant: "Búsqueda vectorial y recuperación de contexto para asistentes y experiencias RAG.",
+  n8n: "Workflows observables que conectan correos, APIs, datos, alertas y agentes inteligentes.",
+  "Power Automate": "Automatización de tareas operativas dentro del ecosistema de Microsoft 365.",
+  Ollama: "Ejecución local de modelos de lenguaje para conservar control sobre datos y operación.",
+  Whisper: "Transcripción de audio para bots, atención continua y procesamiento automático de solicitudes.",
+  Codex: "Agente de ingeniería para explorar, implementar, probar y revisar cambios de software.",
+  "Claude AI": "Análisis, redacción y razonamiento asistido aplicado a desarrollo y procesos empresariales.",
+  "Claude Code": "Asistente de programación para trabajar con proyectos completos desde la terminal.",
+  Postman: "Diseño, prueba y documentación de APIs antes de integrarlas o llevarlas a producción.",
+  Apidog: "Diseño colaborativo, pruebas y documentación integral del ciclo de vida de una API.",
+  Bruno: "Colecciones de API versionables junto al código para pruebas repetibles y transparentes.",
+  Denarius: "Integración con Core Bancario para consultas, validaciones y procesamiento transaccional.",
+  Biometrik: "Validación de identidad mediante huella dactilar y reconocimiento facial conectados por API.",
+  "Webhooks / REST APIs": "Puentes seguros entre sistemas internos, proveedores y plataformas financieras.",
+  Docker: "Entornos reproducibles para empaquetar, desplegar y operar aplicaciones y servicios.",
+  Cloudflare: "Protección, entrega y publicación de aplicaciones mediante servicios de red y edge.",
+  IIS: "Publicación, configuración y soporte de aplicaciones empresariales dentro de infraestructura Windows.",
+  "Git / GitHub": "Control de versiones, revisión y colaboración para mantener una historia clara del producto.",
+  "Azure DevOps": "Repositorios, seguimiento y flujos de entrega para soluciones empresariales.",
+}
+
+const toolkitOfficialUrlMap: Record<string, string> = {
+  "C#": "https://learn.microsoft.com/dotnet/csharp/",
+  ".NET / ASP.NET": "https://dotnet.microsoft.com/",
+  JavaScript: "https://developer.mozilla.org/docs/Web/JavaScript",
+  TypeScript: "https://www.typescriptlang.org/",
+  Yarn: "https://yarnpkg.com/",
+  pnpm: "https://pnpm.io/",
+  "Vue.js": "https://vuejs.org/",
+  Nuxt: "https://nuxt.com/",
+  "Tailwind CSS": "https://tailwindcss.com/",
+  Vuetify: "https://vuetifyjs.com/",
+  Bootstrap: "https://getbootstrap.com/",
+  Cursor: "https://cursor.com/",
+  OpenCode: "https://opencode.ai/",
+  PostgreSQL: "https://www.postgresql.org/",
+  Supabase: "https://supabase.com/",
+  Qdrant: "https://qdrant.tech/",
+  n8n: "https://n8n.io/",
+  Ollama: "https://ollama.com/",
+  Codex: "https://openai.com/codex/",
+  "Claude AI": "https://www.anthropic.com/claude",
+  Postman: "https://www.postman.com/",
+  Apidog: "https://apidog.com/",
+  Docker: "https://www.docker.com/",
+}
+
+const toolkitGroupDescription = (tool: Tool) => {
+  if (tool.group === "Construcción") return `Uso de ${tool.name} para construir y mantener soluciones claras, compatibles y preparadas para evolucionar.`
+  if (tool.group === "Datos y búsqueda") return `Trabajo con ${tool.name} para organizar, consultar y aprovechar información en soluciones empresariales.`
+  if (tool.group === "Automatización e IA") return `Aplicación de ${tool.name} en automatización, análisis y experiencias asistidas por inteligencia artificial.`
+  if (tool.group === "Integración y operación") return `Integración de ${tool.name} con procesos, APIs y servicios que deben operar de forma coordinada.`
+  return `Uso de ${tool.name} para desplegar, proteger, observar y sostener soluciones en producción.`
+}
+
+const toolkitWithLogos = toolkit.map((tool) => ({
+  ...tool,
+  logo: toolkitLogoMap[tool.name],
+  level: toolkitLevelMap[tool.name] ?? "Medio",
+  description: toolkitDescriptionMap[tool.name] ?? toolkitGroupDescription(tool),
+  href: toolkitOfficialUrlMap[tool.name],
+}))
 
 const education = [
   { title: "Maestría en Desarrollo de Aplicaciones Web", detail: "Universidad Politécnica Salesiana · mayo de 2022 a mayo de 2023.", icon: "ph:graduation-cap-bold" },
@@ -498,10 +590,11 @@ const copySummary = async () => {
         </div>
         <div class="tech-marquee" aria-label="Carrusel de tecnologías">
           <div class="tech-marquee-track">
-            <span v-for="(brand, index) in carouselLoop" :key="`${brand.name}-${index}`" class="tech-marquee-item">
+            <a v-for="(brand, index) in carouselLoop" :key="`${brand.name}-${index}`" class="tech-marquee-item" :href="brand.href" target="_blank" rel="noreferrer" :aria-label="`Visitar el sitio oficial de ${brand.name}`">
               <img :src="logoFor(brand)" :alt="`${brand.name} logo`" loading="eager" />
               <strong>{{ brand.name }}</strong>
-            </span>
+              <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </div>
@@ -538,14 +631,43 @@ const copySummary = async () => {
       </div>
     </section>
 
-    <section id="especialidades" class="section section-dark" aria-labelledby="skills-title">
+    <section id="tecnologias" class="section section-dark" aria-labelledby="toolkit-title">
       <div class="container">
-        <div class="section-heading"><div><p class="section-kicker">02 · especialidades</p><h2 id="skills-title">Una caja de herramientas para <span>mover sistemas.</span></h2></div><p>Conocimiento aplicado en las capas que hacen que una plataforma empresarial sea útil, segura y mantenible.</p></div>
-        <div class="expertise-wrap">
-          <div class="filter-list" role="tablist" aria-label="Filtrar especialidades">
-            <button v-for="filter in skillFilters" :key="filter" type="button" class="filter-btn" :class="{ 'is-active': activeSkillFilter === filter }" role="tab" :aria-selected="activeSkillFilter === filter" @click="activeSkillFilter = filter"><span>{{ filter }}</span><small>{{ filter === 'Todos' ? skills.length : skills.filter((skill) => skill.group === filter).length }}</small></button>
+        <div class="technology-heading" data-reveal>
+          <div class="technology-heading-copy">
+            <p class="section-kicker">02 · tecnologías y especialidades</p>
+            <h2 id="toolkit-title">Tecnologías que <span>conozco de verdad.</span></h2>
+            <p>No es una lista de moda: son herramientas con las que he diseñado, integrado, desplegado, depurado y mantenido soluciones empresariales.</p>
           </div>
-          <div class="skill-grid"><article v-for="(skill, index) in filteredSkills" :key="skill.name" class="skill-card" data-reveal :style="{ '--reveal-delay': `${Math.min(index, 6) * 65}ms` }"><span class="skill-icon" :class="{ 'skill-icon--stack': skill.logos && skill.logos.length > 1 }"><span v-if="skill.logos" class="skill-logo-stack"><img v-for="(logo, logoIndex) in skill.logos" :key="`${skill.name}-${logoIndex}`" class="skill-logo" :src="logoFor({ logo })" :alt="`${skill.name} logo ${logoIndex + 1}`" loading="lazy" /></span><Icon v-else :name="skill.icon" aria-hidden="true" /></span><h3>{{ skill.name }}</h3><p>{{ skill.description }}</p></article></div>
+          <div class="toolkit-level-legend" aria-label="Niveles de conocimiento">
+            <span><i class="level-dot level-dot--avanzado" /> Avanzado</span>
+            <span><i class="level-dot level-dot--medio" /> Medio</span>
+            <span><i class="level-dot level-dot--basico" /> Básico</span>
+          </div>
+        </div>
+
+        <div class="technology-groups">
+          <section v-for="(group, groupIndex) in toolkitGroups" :key="group" class="technology-group" :aria-labelledby="`technology-group-${groupIndex}`">
+            <div class="technology-group-heading" data-reveal>
+              <span>{{ String(groupIndex + 1).padStart(2, '0') }}</span>
+              <h3 :id="`technology-group-${groupIndex}`">{{ group }}</h3>
+              <small>{{ toolkitWithLogos.filter((item) => item.group === group).length }} herramientas</small>
+            </div>
+            <div class="technology-card-grid">
+              <article v-for="(tool, index) in toolkitWithLogos.filter((item) => item.group === group)" :key="tool.name" class="technology-card" :class="{ 'technology-card--featured': tool.featured }" data-reveal :style="{ '--reveal-delay': `${Math.min(index, 8) * 35}ms` }">
+                <div class="technology-card-top">
+                  <span class="technology-card-icon">
+                    <img v-if="tool.logo" :src="logoFor(tool)" :alt="`${tool.name} logo`" loading="lazy" />
+                    <Icon v-else :name="tool.icon" aria-hidden="true" />
+                  </span>
+                  <small class="tool-level" :class="`tool-level--${levelClass(tool.level)}`">{{ tool.level }}</small>
+                </div>
+                <h4>{{ tool.name }}</h4>
+                <p>{{ tool.description }}</p>
+                <a v-if="tool.href" class="technology-card-link" :href="tool.href" target="_blank" rel="noreferrer" :aria-label="`Visitar el sitio oficial de ${tool.name}`">Sitio oficial <Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
+              </article>
+            </div>
+          </section>
         </div>
       </div>
     </section>
@@ -584,53 +706,24 @@ const copySummary = async () => {
       </div>
     </section>
 
-    <section id="tecnologias" class="section section-dark" aria-labelledby="toolkit-title">
-      <div class="container toolkit-layout">
-        <div class="toolkit-copy" data-reveal>
-          <p class="section-kicker">06 · tecnologías</p>
-          <h2 id="toolkit-title">Tecnologías que <span>conozco de verdad.</span></h2>
-          <p>No es una lista de moda: son herramientas con las que he diseñado, integrado, desplegado, depurado y mantenido soluciones empresariales.</p>
-          <div class="toolkit-level-legend" aria-label="Niveles de conocimiento">
-            <span><i class="level-dot level-dot--avanzado" /> Avanzado</span>
-            <span><i class="level-dot level-dot--medio" /> Medio</span>
-            <span><i class="level-dot level-dot--basico" /> Básico</span>
-          </div>
-          <span class="toolkit-note"><Icon name="ph:arrow-down-right-bold" aria-hidden="true" /> Explora el contexto de cada una en las especialidades</span>
-        </div>
-        <div class="toolkit-groups">
-          <div v-for="(group, groupIndex) in toolkitGroups" :key="group" class="toolkit-group" data-reveal :style="{ '--reveal-delay': `${groupIndex * 80}ms` }">
-            <div class="toolkit-group-heading"><span>{{ String(groupIndex + 1).padStart(2, '0') }}</span><strong>{{ group }}</strong></div>
-            <div class="toolkit-grid">
-              <span v-for="(tool, index) in toolkitWithLogos.filter((item) => item.group === group)" :key="tool.name" class="tool-chip" :class="{ 'tool-chip--featured': tool.featured }" data-reveal :style="{ '--reveal-delay': `${Math.min(index, 8) * 35}ms` }">
-                <img v-if="tool.logo" class="tool-logo" :src="logoFor(tool)" :alt="`${tool.name} logo`" loading="lazy" />
-                <Icon v-else :name="tool.icon" aria-hidden="true" />
-                <span class="tool-name">{{ tool.name }}</span>
-                <small class="tool-level" :class="`tool-level--${levelClass(tool.level)}`">{{ tool.level }}</small>
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section section-light" aria-label="Formación, referencias e intereses">
       <div class="container profile-extras">
         <article id="formacion" class="profile-panel" data-reveal>
-          <div class="profile-panel-heading"><span class="section-kicker">07 · formación</span><Icon name="ph:graduation-cap-bold" aria-hidden="true" /></div>
+          <div class="profile-panel-heading"><span class="section-kicker">06 · formación</span><Icon name="ph:graduation-cap-bold" aria-hidden="true" /></div>
           <h2>La base para <span>seguir aprendiendo.</span></h2>
           <div class="profile-list">
             <div v-for="item in education" :key="item.title" class="profile-list-item"><Icon :name="item.icon" aria-hidden="true" /><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></div>
           </div>
         </article>
         <article id="referencias" class="profile-panel profile-panel--accent" data-reveal style="--reveal-delay: 90ms">
-          <div class="profile-panel-heading"><span class="section-kicker">08 · referencias</span><Icon name="ph:seal-check-bold" aria-hidden="true" /></div>
+          <div class="profile-panel-heading"><span class="section-kicker">07 · referencias</span><Icon name="ph:seal-check-bold" aria-hidden="true" /></div>
           <h2>Confianza construida <span>en producción.</span></h2>
           <div class="profile-list">
             <div v-for="item in references" :key="item.title" class="profile-list-item"><Icon :name="item.icon" aria-hidden="true" /><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></div>
           </div>
         </article>
         <article id="intereses" class="profile-panel" data-reveal style="--reveal-delay: 180ms">
-          <div class="profile-panel-heading"><span class="section-kicker">09 · intereses</span><Icon name="ph:compass-tool-bold" aria-hidden="true" /></div>
+          <div class="profile-panel-heading"><span class="section-kicker">08 · intereses</span><Icon name="ph:compass-tool-bold" aria-hidden="true" /></div>
           <h2>Lo que me mueve a <span>seguir construyendo.</span></h2>
           <div class="profile-list">
             <div v-for="item in interests" :key="item.title" class="profile-list-item"><Icon :name="item.icon" aria-hidden="true" /><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></div>
@@ -642,7 +735,7 @@ const copySummary = async () => {
     <section id="contacto" class="contact-section" aria-labelledby="contact-title">
       <div class="container contact-box" data-reveal>
         <div>
-          <p class="section-kicker">10 · contacto</p>
+          <p class="section-kicker">09 · contacto</p>
           <h2 id="contact-title">¿Qué sistema podemos hacer <em>más inteligente?</em></h2>
           <p class="contact-copy">Si el reto cruza software, operación, integración o IA, conversemos. Puedo ayudarte a aterrizar el problema, identificar el camino y construir una solución que se pueda sostener.</p>
         </div>

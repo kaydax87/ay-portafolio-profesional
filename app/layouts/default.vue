@@ -7,7 +7,7 @@ const themeStorageKey = "portfolio-theme-v2"
 
 const navItems = [
   { label: "Ruta", href: "#ruta" },
-  { label: "Especialidades", href: "#especialidades" },
+  { label: "Tecnologías", href: "#tecnologias" },
   { label: "Proyectos", href: "#proyectos" },
   { label: "Contacto", href: "#contacto" },
 ]
