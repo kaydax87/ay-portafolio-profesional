@@ -12,6 +12,7 @@ useHead({
 type BrandLogo = string | { light: string; dark: string }
 type Skill = { name: string; description: string; group: string; icon: string; logos?: BrandLogo[] }
 type Tool = { name: string; icon: string; group: string; featured?: boolean; logo?: BrandLogo }
+type KnowledgeLevel = "Avanzado" | "Medio" | "Básico"
 
 const svglLogos = {
   csharp: "https://svgl.app/library/csharp.svg",
@@ -241,6 +242,13 @@ const toolkit: Tool[] = [
   { name: "Visual Studio Code", icon: "ph:code-bold", group: "Construcción", featured: true },
   { name: "Cursor", icon: "ph:cursor-text-bold", group: "Construcción", featured: true },
   { name: "OpenCode", icon: "ph:terminal-window-bold", group: "Construcción", featured: true },
+  { name: "POO / N-Tier", icon: "ph:tree-structure-bold", group: "Construcción" },
+  { name: "Java", icon: "ph:coffee-bold", group: "Construcción" },
+  { name: "C++", icon: "ph:code-bold", group: "Construcción" },
+  { name: "Visual Basic", icon: "ph:code-bold", group: "Construcción" },
+  { name: "PHP", icon: "ph:code-bold", group: "Construcción" },
+  { name: "Flutter / Dart / Ionic", icon: "ph:device-mobile-bold", group: "Construcción" },
+  { name: "Figma / Maze", icon: "ph:figma-logo-bold", group: "Construcción" },
   { name: "SQL Server", icon: "ph:database-bold", group: "Datos y búsqueda" },
   { name: "PostgreSQL", icon: "ph:database-bold", group: "Datos y búsqueda" },
   { name: "Oracle Database", icon: "ph:database-bold", group: "Datos y búsqueda" },
@@ -255,6 +263,8 @@ const toolkit: Tool[] = [
   { name: "Codex", icon: "ph:sparkle-bold", group: "Automatización e IA", featured: true },
   { name: "Claude AI", icon: "ph:robot-bold", group: "Automatización e IA", featured: true },
   { name: "Claude Code", icon: "ph:code-block-bold", group: "Automatización e IA", featured: true },
+  { name: "GPT-OSS", icon: "ph:brain-bold", group: "Automatización e IA" },
+  { name: "Gemma / Mistral / DeepSeek", icon: "ph:circles-three-plus-bold", group: "Automatización e IA" },
   { name: "Antigravity", icon: "ph:planet-bold", group: "Automatización e IA" },
   { name: "Google Flow", icon: "ph:film-script-bold", group: "Automatización e IA" },
   { name: "Veo 3", icon: "ph:video-camera-bold", group: "Automatización e IA" },
@@ -271,9 +281,9 @@ const toolkit: Tool[] = [
   { name: "Microsoft 365", icon: "ph:microsoft-outlook-logo-bold", group: "Integración y operación" },
   { name: "Telegram API", icon: "ph:telegram-logo-bold", group: "Integración y operación" },
   { name: "Anyway / Keos", icon: "ph:chat-circle-dots-bold", group: "Integración y operación" },
-  { name: "Flutter / Dart / Ionic", icon: "ph:device-mobile-bold", group: "Construcción" },
-  { name: "Java / C++ / PHP", icon: "ph:code-bold", group: "Construcción" },
-  { name: "Figma / Maze", icon: "ph:figma-logo-bold", group: "Construcción" },
+  { name: "Denarius", icon: "ph:bank-bold", group: "Integración y operación" },
+  { name: "Biometrik", icon: "ph:fingerprint-bold", group: "Integración y operación" },
+  { name: "Webhooks / REST APIs", icon: "ph:plugs-connected-bold", group: "Integración y operación" },
   { name: "Docker", icon: "ph:cube-bold", group: "Infraestructura" },
   { name: "Dokploy / Portainer", icon: "ph:cloud-arrow-up-bold", group: "Infraestructura" },
   { name: "Cloudflare", icon: "ph:cloud-bold", group: "Infraestructura" },
@@ -288,6 +298,78 @@ const toolkit: Tool[] = [
 ]
 
 const toolkitGroups = ["Construcción", "Datos y búsqueda", "Automatización e IA", "Integración y operación", "Infraestructura"]
+
+const toolkitLevelMap: Record<string, KnowledgeLevel> = {
+  "C#": "Avanzado",
+  ".NET / ASP.NET": "Avanzado",
+  JavaScript: "Medio",
+  TypeScript: "Básico",
+  "Vue.js": "Avanzado",
+  Nuxt: "Avanzado",
+  "Tailwind CSS": "Básico",
+  Vuetify: "Avanzado",
+  Bootstrap: "Avanzado",
+  "Visual Studio": "Avanzado",
+  "Visual Studio Professional": "Avanzado",
+  "Visual Studio Code": "Medio",
+  Cursor: "Medio",
+  OpenCode: "Medio",
+  "POO / N-Tier": "Avanzado",
+  Java: "Medio",
+  "C++": "Básico",
+  "Visual Basic": "Básico",
+  PHP: "Básico",
+  "Flutter / Dart / Ionic": "Medio",
+  "Figma / Maze": "Básico",
+  "SQL Server": "Avanzado",
+  PostgreSQL: "Medio",
+  "Oracle Database": "Medio",
+  Sybase: "Medio",
+  MySQL: "Básico",
+  Supabase: "Medio",
+  Qdrant: "Medio",
+  n8n: "Medio",
+  "Power Automate": "Básico",
+  Ollama: "Medio",
+  Whisper: "Medio",
+  Codex: "Medio",
+  "Claude AI": "Medio",
+  "Claude Code": "Medio",
+  "GPT-OSS": "Avanzado",
+  "Gemma / Mistral / DeepSeek": "Medio",
+  Antigravity: "Avanzado",
+  "Google Flow": "Avanzado",
+  "Veo 3": "Avanzado",
+  Whisk: "Avanzado",
+  NotebookLM: "Medio",
+  Chatwoot: "Medio",
+  "Evolution API": "Avanzado",
+  Vapi: "Medio",
+  Postman: "Avanzado",
+  Apidog: "Avanzado",
+  Bruno: "Avanzado",
+  Teams: "Medio",
+  "Google Workspace": "Medio",
+  "Microsoft 365": "Medio",
+  "Telegram API": "Avanzado",
+  "Anyway / Keos": "Avanzado",
+  Denarius: "Avanzado",
+  Biometrik: "Avanzado",
+  "Webhooks / REST APIs": "Avanzado",
+  Docker: "Medio",
+  "Dokploy / Portainer": "Medio",
+  Cloudflare: "Medio",
+  IIS: "Avanzado",
+  "Git / GitHub": "Avanzado",
+  "Azure DevOps": "Avanzado",
+  "Active Directory": "Básico",
+  GLPI: "Básico",
+  FortiAuthenticator: "Básico",
+  "Redes CCNA / Hardware": "Básico",
+  "SOLID / Scrum / ITIL": "Medio",
+}
+
+const levelClass = (level: KnowledgeLevel) => level.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
 
 const toolkitLogoMap: Record<string, BrandLogo> = {
   "C#": svglLogos.csharp,
@@ -321,7 +403,7 @@ const toolkitLogoMap: Record<string, BrandLogo> = {
   "Git / GitHub": svglLogos.git,
 }
 
-const toolkitWithLogos = toolkit.map((tool) => ({ ...tool, logo: toolkitLogoMap[tool.name] }))
+const toolkitWithLogos = toolkit.map((tool) => ({ ...tool, logo: toolkitLogoMap[tool.name], level: toolkitLevelMap[tool.name] ?? "Medio" }))
 
 const education = [
   { title: "Maestría en Desarrollo de Aplicaciones Web", detail: "Universidad Politécnica Salesiana · mayo de 2022 a mayo de 2023.", icon: "ph:graduation-cap-bold" },
@@ -450,7 +532,7 @@ const copySummary = async () => {
         <div class="section-heading"><div><p class="section-kicker">01 · sobre mí</p><h2 id="about-title">Traduzco problemas de negocio en <span>software que responde.</span></h2></div><p>La mejor solución técnica es la que mejora el trabajo de las personas y sigue funcionando cuando el contexto cambia.</p></div>
         <div class="about-layout" data-reveal>
           <p class="about-lead">Mi trabajo vive en la intersección entre <em>producto, operación y tecnología.</em></p>
-          <div class="about-copy"><p>He participado en todo el ciclo: entender el problema, diseñar la arquitectura, construir la experiencia, conectar sistemas, publicar la aplicación y acompañarla en producción.</p><p>Mi especialidad es hacer que sistemas críticos - financieros, de identidad, mensajería y soporte - se comuniquen con seguridad y claridad.</p><div class="about-pills"><span v-for="pill in ['Desarrollo integral', 'Arquitectura API', 'Automatización', 'IA autohospedada', 'Seguridad aplicada']" :key="pill" class="pill"><Icon name="ph:check-circle-bold" aria-hidden="true" />{{ pill }}</span></div><div class="about-facts"><div><span>Base</span><strong>Ecuador</strong></div><div><span>Perfil</span><strong>Ingeniero de Sistemas</strong></div><div><span>Enfoque</span><strong>Software · automatización · IA</strong></div><div><span>Contacto</span><strong>Disponible por correo</strong></div></div></div>
+          <div class="about-copy"><p>He participado en todo el ciclo: entender el problema, diseñar la arquitectura, construir la experiencia, conectar sistemas, publicar la aplicación y acompañarla en producción.</p><p>Mi especialidad es hacer que sistemas críticos - financieros, de identidad, mensajería y soporte - se comuniquen con seguridad y claridad.</p><div class="about-pills"><span v-for="pill in ['Desarrollo integral', 'Arquitectura API', 'Automatización', 'IA autohospedada', 'Seguridad aplicada']" :key="pill" class="pill"><Icon name="ph:check-circle-bold" aria-hidden="true" />{{ pill }}</span></div><div class="about-facts"><div><span>Base</span><strong>Quito, Ecuador</strong></div><div><span>Perfil</span><strong>Ingeniero de Sistemas</strong></div><div><span>Enfoque</span><strong>Software · automatización · IA</strong></div><div><span>Contacto</span><strong>Correo · WhatsApp · LinkedIn</strong></div></div></div>
         </div>
         <div class="metric-strip" data-reveal><div v-for="(stat, index) in stats" :key="stat.value" class="metric" :style="{ '--reveal-delay': `${index * 70}ms` }"><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></div></div>
       </div>
@@ -508,6 +590,11 @@ const copySummary = async () => {
           <p class="section-kicker">06 · tecnologías</p>
           <h2 id="toolkit-title">Tecnologías que <span>conozco de verdad.</span></h2>
           <p>No es una lista de moda: son herramientas con las que he diseñado, integrado, desplegado, depurado y mantenido soluciones empresariales.</p>
+          <div class="toolkit-level-legend" aria-label="Niveles de conocimiento">
+            <span><i class="level-dot level-dot--avanzado" /> Avanzado</span>
+            <span><i class="level-dot level-dot--medio" /> Medio</span>
+            <span><i class="level-dot level-dot--basico" /> Básico</span>
+          </div>
           <span class="toolkit-note"><Icon name="ph:arrow-down-right-bold" aria-hidden="true" /> Explora el contexto de cada una en las especialidades</span>
         </div>
         <div class="toolkit-groups">
@@ -517,7 +604,8 @@ const copySummary = async () => {
               <span v-for="(tool, index) in toolkitWithLogos.filter((item) => item.group === group)" :key="tool.name" class="tool-chip" :class="{ 'tool-chip--featured': tool.featured }" data-reveal :style="{ '--reveal-delay': `${Math.min(index, 8) * 35}ms` }">
                 <img v-if="tool.logo" class="tool-logo" :src="logoFor(tool)" :alt="`${tool.name} logo`" loading="lazy" />
                 <Icon v-else :name="tool.icon" aria-hidden="true" />
-                {{ tool.name }}
+                <span class="tool-name">{{ tool.name }}</span>
+                <small class="tool-level" :class="`tool-level--${levelClass(tool.level)}`">{{ tool.level }}</small>
               </span>
             </div>
           </div>
@@ -563,9 +651,13 @@ const copySummary = async () => {
             <span class="contact-label">Correo profesional</span>
             <a class="contact-link" href="mailto:afyambaa@outlook.com">afyambaa@outlook.com <Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
             <span class="contact-label">Ubicación</span>
-            <span class="contact-value">Ecuador · disponible para proyectos de software, automatización e IA.</span>
+            <span class="contact-value">Quito, Ecuador · disponible para proyectos de software, automatización e IA.</span>
           </div>
-          <a class="email-button" href="mailto:afyambaa@outlook.com"><Icon name="ph:envelope-simple-bold" aria-hidden="true" /> Escribir por correo</a>
+          <div class="contact-buttons">
+            <a class="email-button" href="mailto:afyambaa@outlook.com"><Icon name="ph:envelope-simple-bold" mode="svg" aria-hidden="true" /> Escribir por correo</a>
+            <a class="contact-social-button" href="https://wa.me/593958888872" target="_blank" rel="noreferrer"><Icon name="ph:whatsapp-logo-bold" mode="svg" aria-hidden="true" /> WhatsApp</a>
+            <a class="contact-social-button" href="https://www.linkedin.com/in/alex-yamba-69913a187/" target="_blank" rel="noreferrer"><Icon name="ph:linkedin-logo-bold" mode="svg" aria-hidden="true" /> LinkedIn</a>
+          </div>
           <button class="copy-button" type="button" @click="copySummary"><Icon :name="copied ? 'ph:check-bold' : 'ph:copy-bold'" aria-hidden="true" />{{ copied ? 'Resumen copiado' : 'Copiar mi resumen' }}</button>
           <span class="copy-status" aria-live="polite">{{ copied ? 'Listo para compartir.' : 'Una síntesis de mi perfil en tu portapapeles.' }}</span>
         </div>

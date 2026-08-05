@@ -26,6 +26,10 @@ export default defineNuxtConfig({
   vite: { plugins: [tailwindcss()] },
   modules: ["@nuxt/icon"],
   icon: {
-    serverBundle: { collections: ["ph", "simple-icons"] },
+    provider: "none",
+    serverBundle: false,
+    clientBundle: {
+      scan: true,
+    },
   },
 })

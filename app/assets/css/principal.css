@@ -2379,6 +2379,48 @@ h2 span {
   line-height: 1.75;
 }
 
+.toolkit-level-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.toolkit-level-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid var(--section-line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--section-surface) 74%, transparent);
+  color: var(--section-muted);
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.level-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 10%, transparent);
+}
+
+.level-dot--avanzado {
+  background: var(--emerald);
+  color: var(--emerald);
+}
+
+.level-dot--medio {
+  background: var(--sky);
+  color: var(--sky);
+}
+
+.level-dot--basico {
+  background: var(--section-muted);
+  color: var(--section-muted);
+}
+
 .toolkit-note {
   display: inline-flex;
   align-items: center;
@@ -2410,6 +2452,42 @@ h2 span {
   font-size: 14px;
   font-weight: 500;
   transition: background 220ms ease, border-color 220ms ease, color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.tool-name {
+  line-height: 1.25;
+}
+
+.tool-level {
+  display: inline-flex;
+  align-items: center;
+  min-height: 20px;
+  padding: 3px 7px;
+  margin-left: 1px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.tool-level--avanzado {
+  border-color: color-mix(in srgb, var(--emerald) 28%, transparent);
+  background: color-mix(in srgb, var(--emerald) 13%, transparent);
+  color: var(--emerald);
+}
+
+.tool-level--medio {
+  border-color: color-mix(in srgb, var(--sky) 28%, transparent);
+  background: color-mix(in srgb, var(--sky) 13%, transparent);
+  color: var(--sky);
+}
+
+.tool-level--basico {
+  border-color: color-mix(in srgb, var(--section-muted) 24%, transparent);
+  background: color-mix(in srgb, var(--section-muted) 11%, transparent);
+  color: var(--section-muted);
 }
 
 .tool-chip:nth-child(4n + 2) {
@@ -2694,7 +2772,14 @@ h2 span {
   line-height: 1.5;
 }
 
+.contact-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .email-button,
+.contact-social-button,
 .copy-button {
   display: inline-flex;
   align-items: center;
@@ -2714,8 +2799,16 @@ h2 span {
   color: white;
 }
 
+.contact-social-button {
+  border: 1px solid color-mix(in srgb, var(--contact-ink) 30%, transparent);
+  background: color-mix(in srgb, white 18%, transparent);
+  color: var(--contact-ink);
+}
+
 .email-button:hover,
 .email-button:focus-visible,
+.contact-social-button:hover,
+.contact-social-button:focus-visible,
 .copy-button:hover,
 .copy-button:focus-visible {
   background: white;
@@ -3338,6 +3431,19 @@ html.has-js .hero-console[data-reveal].is-visible {
     radial-gradient(circle at 92% 7%, color-mix(in srgb, var(--cyan) 13%, transparent), transparent 25%),
     radial-gradient(circle at 8% 24%, color-mix(in srgb, var(--emerald) 10%, transparent), transparent 23%),
     var(--page-bg);
+  font-family: "Cal Sans UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.cv-page *,
+.cv-page button,
+.cv-page a,
+.cv-page h1,
+.cv-page h2,
+.cv-page h3,
+.cv-page h4,
+.cv-page h5,
+.cv-page h6 {
+  font-family: inherit;
 }
 
 .cv-shell {
@@ -3493,8 +3599,8 @@ html.has-js .hero-console[data-reveal].is-visible {
   margin-top: 21px;
 }
 
-.cv-contact-list a,
-.cv-contact-list span {
+.cv-contact-list > a,
+.cv-contact-list > span {
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -3504,7 +3610,6 @@ html.has-js .hero-console[data-reveal].is-visible {
   border-radius: 999px;
   background: color-mix(in srgb, var(--surface-strong) 64%, transparent);
   color: var(--muted);
-  font-family: "Roboto Mono", ui-monospace, monospace;
   font-size: 10px;
   transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
@@ -3518,6 +3623,15 @@ html.has-js .hero-console[data-reveal].is-visible {
 }
 
 .cv-contact-list .iconify {
+  display: block;
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--teal);
   font-size: 15px;
 }
@@ -3851,6 +3965,10 @@ html.has-js .hero-console[data-reveal].is-visible {
   text-align: center;
 }
 
+.cv-page * {
+  font-family: "Cal Sans UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
+
 @media (max-width: 920px) {
   .cv-hero-panel {
     grid-template-columns: 180px minmax(0, 1fr);
@@ -4019,8 +4137,8 @@ html.has-js .hero-console[data-reveal].is-visible {
     margin-top: 3mm;
   }
 
-  .cv-contact-list a,
-  .cv-contact-list span {
+  .cv-contact-list > a,
+  .cv-contact-list > span {
     min-height: 0;
     padding: 1.4mm 2mm;
     font-size: 6pt;
