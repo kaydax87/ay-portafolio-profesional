@@ -2,13 +2,14 @@
 const route = useRoute()
 const menuOpen = ref(false)
 const isScrolled = ref(false)
-const isDark = ref(true)
+const isDark = ref(false)
+const themeStorageKey = "portfolio-theme-v2"
 
 const navItems = [
-  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Ruta", href: "#ruta" },
   { label: "Especialidades", href: "#especialidades" },
   { label: "Proyectos", href: "#proyectos" },
-  { label: "Trayectoria", href: "#trayectoria" },
+  { label: "Contacto", href: "#contacto" },
 ]
 
 const updateScroll = () => {
@@ -23,11 +24,12 @@ const applyTheme = () => {
 const toggleTheme = () => {
   isDark.value = !isDark.value
   applyTheme()
-  localStorage.setItem("portfolio-theme", isDark.value ? "dark" : "light")
+  localStorage.setItem(themeStorageKey, isDark.value ? "dark" : "light")
 }
 
 onMounted(() => {
-  isDark.value = localStorage.getItem("portfolio-theme") !== "light"
+  localStorage.removeItem("portfolio-theme")
+  isDark.value = localStorage.getItem(themeStorageKey) === "dark"
   applyTheme()
   updateScroll()
   window.addEventListener("scroll", updateScroll, { passive: true })
@@ -47,7 +49,9 @@ watch(() => route.hash, () => {
     <header class="site-header" :class="{ 'is-scrolled': isScrolled }">
       <nav class="nav-wrap" aria-label="Navegación principal">
         <NuxtLink to="/#inicio" class="brand-mark" aria-label="Ir al inicio del portafolio">
-          <span class="brand-symbol">AY</span>
+          <span class="brand-symbol">
+            <img src="/images/avatar-profesional.png" alt="" aria-hidden="true" />
+          </span>
           <span class="brand-copy">
             <strong>INGENIERÍA</strong>
             <span>DE SOFTWARE</span>
@@ -67,14 +71,16 @@ watch(() => route.hash, () => {
             :title="isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'"
             @click="toggleTheme"
           >
-            <Icon :name="isDark ? 'ph:sun-bold' : 'ph:moon-bold'" aria-hidden="true" />
+            <Transition name="theme-icon" mode="out-in">
+              <Icon :key="isDark ? 'sun' : 'moon'" :name="isDark ? 'ph:sun-bold' : 'ph:moon-bold'" aria-hidden="true" />
+            </Transition>
             <span class="sr-only">{{ isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro' }}</span>
           </button>
 
-          <a class="nav-cta" href="/#contacto">
-            <span>Hablemos</span>
-            <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
-          </a>
+          <NuxtLink class="nav-cta" to="/hoja-de-vida">
+            <span>Ver hoja de vida</span>
+            <Icon name="ph:file-text-bold" aria-hidden="true" />
+          </NuxtLink>
         </div>
 
         <button
@@ -95,10 +101,10 @@ watch(() => route.hash, () => {
             <span>{{ item.label }}</span>
             <Icon name="ph:arrow-up-right" aria-hidden="true" />
           </a>
-          <a href="/#contacto" class="mobile-nav-highlight" @click="menuOpen = false">
-            Hablemos de un reto
-            <Icon name="ph:arrow-right-bold" aria-hidden="true" />
-          </a>
+          <NuxtLink to="/hoja-de-vida" class="mobile-nav-highlight" @click="menuOpen = false">
+            Ver hoja de vida
+            <Icon name="ph:file-text-bold" aria-hidden="true" />
+          </NuxtLink>
         </div>
       </Transition>
     </header>
@@ -115,7 +121,7 @@ watch(() => route.hash, () => {
         </div>
         <div class="footer-meta">
           <span>Ecuador · Ingeniería de software</span>
-          <span>Full stack · Automatización · IA aplicada</span>
+          <span>Desarrollo integral · Automatización · IA aplicada</span>
         </div>
         <div class="footer-bottom">
           <span>© {{ new Date().getFullYear() }} · Disponible para construir lo que sigue.</span>

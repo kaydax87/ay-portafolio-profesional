@@ -39,6 +39,7 @@ next-env.d.ts
 /dist/
 /.nuxt/
 /.output/
+/.npm-cache/
 /.wrangler/
 /outputs/
 /work/

@@ -9,7 +9,137 @@ useHead({
   ],
 })
 
-type Skill = { name: string; description: string; group: string; icon: string }
+type BrandLogo = string | { light: string; dark: string }
+type Skill = { name: string; description: string; group: string; icon: string; logos?: BrandLogo[] }
+type Tool = { name: string; icon: string; group: string; featured?: boolean; logo?: BrandLogo }
+
+const svglLogos = {
+  csharp: "https://svgl.app/library/csharp.svg",
+  dotnet: "https://svgl.app/library/dotnet.svg",
+  javascript: "https://svgl.app/library/javascript.svg",
+  typescript: "https://svgl.app/library/typescript.svg",
+  vue: "https://svgl.app/library/vue.svg",
+  nuxt: "https://svgl.app/library/nuxt.svg",
+  tailwind: "https://svgl.app/library/tailwindcss.svg",
+  vuetify: "https://svgl.app/library/vuetify.svg",
+  bootstrap: "https://svgl.app/library/bootstrap.svg",
+  sqlServer: "https://svgl.app/library/sql-server.svg",
+  docker: "https://svgl.app/library/docker.svg",
+  n8n: "https://svgl.app/library/n8n.svg",
+  supabase: "https://svgl.app/library/supabase.svg",
+  postgresql: "https://svgl.app/library/postgresql.svg",
+  oracle: "https://svgl.app/library/oracle.svg",
+  qdrant: {
+    light: "https://svgl.app/library/qdrant-icon-light.svg",
+    dark: "https://svgl.app/library/qdrant-icon-dark.svg",
+  },
+  claude: "https://svgl.app/library/claude-ai-icon.svg",
+  codex: {
+    light: "https://svgl.app/library/codex_light.svg",
+    dark: "https://svgl.app/library/codex_dark.svg",
+  },
+  opencode: {
+    light: "https://svgl.app/library/opencode.svg",
+    dark: "https://svgl.app/library/opencode-dark.svg",
+  },
+  cursor: {
+    light: "https://svgl.app/library/cursor_light.svg",
+    dark: "https://svgl.app/library/cursor_dark.svg",
+  },
+  postman: "https://svgl.app/library/postman.svg",
+  apidog: "https://svgl.app/library/apidog.svg",
+  visualStudio: "https://svgl.app/library/visual-studio.svg",
+  visualStudioCode: "https://svgl.app/library/vscode.svg",
+  teams: "https://svgl.app/library/microsoft-teams.svg",
+  ollama: {
+    light: "https://svgl.app/library/ollama_light.svg",
+    dark: "https://svgl.app/library/ollama_dark.svg",
+  },
+  git: "https://svgl.app/library/git.svg",
+}
+
+const heroBrands = [
+  { name: "Nuxt", logo: svglLogos.nuxt },
+  { name: "Docker", logo: svglLogos.docker },
+  { name: "n8n", logo: svglLogos.n8n },
+  { name: "Ollama", logo: svglLogos.ollama },
+  { name: "Supabase", logo: svglLogos.supabase },
+  { name: "PostgreSQL", logo: svglLogos.postgresql },
+]
+
+const carouselBrands = [
+  { name: "C#", logo: svglLogos.csharp },
+  { name: ".NET", logo: svglLogos.dotnet },
+  { name: "Vue", logo: svglLogos.vue },
+  { name: "Nuxt", logo: svglLogos.nuxt },
+  { name: "TypeScript", logo: svglLogos.typescript },
+  { name: "Tailwind CSS", logo: svglLogos.tailwind },
+  { name: "Vuetify", logo: svglLogos.vuetify },
+  { name: "Bootstrap", logo: svglLogos.bootstrap },
+  { name: "Docker", logo: svglLogos.docker },
+  { name: "n8n", logo: svglLogos.n8n },
+  { name: "Supabase", logo: svglLogos.supabase },
+  { name: "PostgreSQL", logo: svglLogos.postgresql },
+  { name: "Qdrant", logo: svglLogos.qdrant },
+  { name: "Codex", logo: svglLogos.codex },
+  { name: "Claude AI", logo: svglLogos.claude },
+  { name: "OpenCode", logo: svglLogos.opencode },
+  { name: "Cursor", logo: svglLogos.cursor },
+  { name: "Postman", logo: svglLogos.postman },
+  { name: "Apidog", logo: svglLogos.apidog },
+  { name: "Ollama", logo: svglLogos.ollama },
+]
+
+const carouselLoop = [...carouselBrands, ...carouselBrands]
+
+const sectionLinks = [
+  { number: "01", title: "Perfil personal", text: "La forma en que conecto negocio, operación y tecnología.", href: "#sobre-mi", icon: "ph:user-circle-bold" },
+  { number: "02", title: "Habilidades", text: "Las capacidades que uso para mover sistemas críticos.", href: "#especialidades", icon: "ph:lightning-bold" },
+  { number: "03", title: "Tecnologías", text: "El ecosistema con el que construyo, integro y mantengo.", href: "#tecnologias", icon: "ph:circles-three-plus-bold" },
+  { number: "04", title: "Proyectos", text: "Casos de crédito, IA, identidad y automatización.", href: "#proyectos", icon: "ph:stack-bold" },
+  { number: "05", title: "Experiencia", text: "Más de una década aprendiendo en producción.", href: "#trayectoria", icon: "ph:briefcase-bold" },
+  { number: "06", title: "Formación", text: "La base académica detrás de la práctica.", href: "#formacion", icon: "ph:graduation-cap-bold" },
+  { number: "07", title: "Referencias", text: "Experiencia verificable y referencias disponibles.", href: "#referencias", icon: "ph:seal-check-bold" },
+  { number: "08", title: "Intereses", text: "Las preguntas que guían lo que sigo construyendo.", href: "#intereses", icon: "ph:compass-tool-bold" },
+]
+
+const isDarkTheme = ref(false)
+let themeObserver: MutationObserver | null = null
+let revealObserver: IntersectionObserver | null = null
+const syncTheme = () => {
+  isDarkTheme.value = document.documentElement.dataset.theme !== "light"
+}
+const logoFor = (item: { logo?: BrandLogo }) => {
+  if (!item.logo) return ""
+  return typeof item.logo === "string" ? item.logo : isDarkTheme.value ? item.logo.dark : item.logo.light
+}
+
+onMounted(() => {
+  document.documentElement.classList.add("has-js")
+  syncTheme()
+  themeObserver = new MutationObserver(syncTheme)
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })
+
+  const revealTargets = document.querySelectorAll<HTMLElement>("[data-reveal]")
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
+    revealTargets.forEach((target) => target.classList.add("is-visible"))
+  } else {
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible")
+          revealObserver?.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12 })
+    revealTargets.forEach((target) => revealObserver?.observe(target))
+  }
+})
+
+onBeforeUnmount(() => {
+  themeObserver?.disconnect()
+  revealObserver?.disconnect()
+})
 
 const stats = [
   { value: "11+", label: "años construyendo software" },
@@ -18,19 +148,24 @@ const stats = [
   { value: "1", label: "obsesión: simplificar lo complejo" },
 ]
 
-const skillFilters = ["Todos", "Full stack", "Automatización e IA", "Integraciones", "Infraestructura"]
+const skillFilters = ["Todos", "Desarrollo integral", "Automatización e IA", "Integraciones", "Datos y plataformas", "Infraestructura"]
 const activeSkillFilter = ref("Todos")
 
 const skills: Skill[] = [
-  { name: "C# + .NET", description: "APIs RESTful, servicios backend y reglas de negocio para entornos empresariales.", group: "Full stack", icon: "ph:brackets-curly-bold" },
-  { name: "Vue + Nuxt", description: "Interfaces SPA, sitios corporativos y canales digitales responsivos.", group: "Full stack", icon: "ph:browser-bold" },
-  { name: "TypeScript", description: "Arquitecturas frontend mantenibles y contratos claros entre capas.", group: "Full stack", icon: "ph:code-bold" },
-  { name: "SQL Server", description: "Consulta, registro y procesamiento de información financiera.", group: "Full stack", icon: "ph:database-bold" },
+  { name: "C# + .NET", description: "APIs RESTful, servicios backend y reglas de negocio para entornos empresariales.", group: "Desarrollo integral", icon: "ph:brackets-curly-bold" },
+  { name: "Vue + Nuxt", description: "Interfaces SPA, sitios corporativos y canales digitales responsivos.", group: "Desarrollo integral", icon: "ph:browser-bold" },
+  { name: "Tailwind + Vuetify + Bootstrap", description: "Sistemas visuales y componentes UI para construir interfaces consistentes y rápidas.", group: "Desarrollo integral", icon: "ph:paint-brush-bold" },
+  { name: "TypeScript", description: "Arquitecturas frontend mantenibles y contratos claros entre capas.", group: "Desarrollo integral", icon: "ph:code-bold" },
+  { name: "SQL Server", description: "Consulta, registro y procesamiento de información financiera.", group: "Desarrollo integral", icon: "ph:database-bold" },
   { name: "n8n + Power Automate", description: "Workflows operativos que reducen tareas repetitivas y tiempos de respuesta.", group: "Automatización e IA", icon: "ph:flow-arrow-bold" },
   { name: "Ollama + LLMs", description: "Modelos locales con Gemma, Mistral, DeepSeek y GPT-OSS.", group: "Automatización e IA", icon: "ph:brain-bold" },
   { name: "Agentes inteligentes", description: "Lectura, interpretación y acción sobre correos, datos y solicitudes.", group: "Automatización e IA", icon: "ph:robot-bold" },
   { name: "Whisper + bots", description: "Transcripción de audio y atención continua conectada a sistemas empresariales.", group: "Automatización e IA", icon: "ph:microphone-stage-bold" },
+  { name: "Codex + Claude Code", description: "Asistentes de programación para explorar, construir, documentar y revisar soluciones.", group: "Automatización e IA", icon: "ph:code-block-bold" },
+  { name: "Supabase + PostgreSQL", description: "Datos, autenticación y servicios backend para productos que necesitan velocidad de entrega.", group: "Datos y plataformas", icon: "ph:database-bold" },
+  { name: "Qdrant + búsqueda semántica", description: "Bases vectoriales para recuperar contexto y alimentar agentes inteligentes.", group: "Datos y plataformas", icon: "ph:magnifying-glass-bold" },
   { name: "APIs + Webhooks", description: "Integraciones entre sistemas internos, proveedores y plataformas financieras.", group: "Integraciones", icon: "ph:plugs-connected-bold" },
+  { name: "Postman + Apidog + Bruno", description: "Diseño, prueba y documentación de APIs antes de llevarlas a producción.", group: "Integraciones", icon: "ph:paper-plane-tilt-bold" },
   { name: "Core Bancario", description: "Endpoints Denarius para consulta, validación y procesamiento transaccional.", group: "Integraciones", icon: "ph:bank-bold" },
   { name: "Identidad + biometría", description: "Active Directory, huella dactilar y reconocimiento facial.", group: "Integraciones", icon: "ph:fingerprint-bold" },
   { name: "Anyway + Keos", description: "Mensajería corporativa, notificaciones y coordinación con proveedores externos.", group: "Integraciones", icon: "ph:chat-circle-dots-bold" },
@@ -38,9 +173,28 @@ const skills: Skill[] = [
   { name: "IIS + Linux", description: "Administración y publicación de aplicaciones en infraestructura híbrida.", group: "Infraestructura", icon: "ph:hard-drives-bold" },
   { name: "Seguridad aplicada", description: "SSL, Mutual TLS, JWT, proxies inversos y prevención de phishing.", group: "Infraestructura", icon: "ph:shield-check-bold" },
   { name: "Git + DevOps", description: "Flujos de código con GitHub, Azure DevOps y Team Foundation Server.", group: "Infraestructura", icon: "ph:git-branch-bold" },
+  { name: "Visual Studio + Cursor", description: "Entornos de desarrollo para resolver desde el backend empresarial hasta la interfaz final.", group: "Desarrollo integral", icon: "ph:code-bold" },
 ]
 
-const filteredSkills = computed(() => activeSkillFilter.value === "Todos" ? skills : skills.filter((skill) => skill.group === activeSkillFilter.value))
+const skillLogoMap: Record<string, BrandLogo[]> = {
+  "C# + .NET": [svglLogos.csharp, svglLogos.dotnet],
+  "Vue + Nuxt": [svglLogos.vue, svglLogos.nuxt],
+  "Tailwind + Vuetify + Bootstrap": [svglLogos.tailwind, svglLogos.vuetify, svglLogos.bootstrap],
+  TypeScript: [svglLogos.typescript],
+  "SQL Server": [svglLogos.sqlServer],
+  "n8n + Power Automate": [svglLogos.n8n],
+  "Ollama + LLMs": [svglLogos.ollama],
+  "Codex + Claude Code": [svglLogos.codex, svglLogos.claude],
+  "Supabase + PostgreSQL": [svglLogos.supabase, svglLogos.postgresql],
+  "Qdrant + búsqueda semántica": [svglLogos.qdrant],
+  "Postman + Apidog + Bruno": [svglLogos.postman, svglLogos.apidog],
+  Docker: [svglLogos.docker],
+  "Git + DevOps": [svglLogos.git],
+  "Visual Studio + Cursor": [svglLogos.visualStudio, svglLogos.cursor],
+}
+
+const skillsWithLogos = skills.map((skill) => ({ ...skill, logos: skillLogoMap[skill.name] }))
+const filteredSkills = computed(() => activeSkillFilter.value === "Todos" ? skillsWithLogos : skillsWithLogos.filter((skill) => skill.group === activeSkillFilter.value))
 
 const focusAreas = [
   { number: "01", title: "Sistemas transaccionales", text: "Experiencias financieras donde cada validación, regla y respuesta importa.", icon: "ph:arrows-clockwise-bold" },
@@ -50,42 +204,139 @@ const focusAreas = [
 ]
 
 const projects = [
-  { id: "credit", index: "01", title: "Sistema de crédito digital", description: "Solución integral para gestionar crédito digital: interfaces web y móviles, reglas de negocio, validaciones, consumo de APIs e integración con servicios financieros.", tags: ["Web + móvil", "Reglas de negocio", "APIs", "Fintech"] },
-  { id: "core", index: "02", title: "Integración con Core Bancario Denarius", description: "APIs y endpoints para comunicar aplicaciones empresariales con el Core Bancario, facilitando consultas, validaciones y procesamiento de información transaccional.", tags: ["ASP.NET", ".NET Core", "REST", "Denarius"] },
-  { id: "mail", index: "03", title: "Automatización inteligente de correos", description: "Workflows con n8n y agentes de IA para detectar, leer, interpretar y procesar correos, generar notificaciones y ejecutar acciones automáticas.", tags: ["n8n", "Agentes IA", "Telegram", "Webhooks"] },
-  { id: "local-ai", index: "04", title: "Plataforma de IA autohospedada", description: "Infraestructura local de modelos de lenguaje con Ollama para automatización, análisis de información y protección de datos corporativos.", tags: ["Ollama", "Gemma", "Mistral", "DeepSeek"] },
-  { id: "identity", index: "05", title: "Validación biométrica de identidad", description: "Integración de huella dactilar y reconocimiento facial mediante APIs y scripts de Biometrik para fortalecer procesos transaccionales.", tags: ["Biometrik", "Identidad", "Huella", "Face ID"] },
-  { id: "glpi", index: "06", title: "Gestión centralizada de servicios TI", description: "Implementación de GLPI para administrar tickets de soporte, activos tecnológicos, contratos y procesos de atención interna.", tags: ["GLPI", "Soporte", "Activos", "Procesos"] },
+  { id: "credit", index: "01", title: "Sistema de crédito digital", description: "Solución integral para gestionar crédito digital: interfaces web y móviles, reglas de negocio, validaciones, consumo de APIs e integración con servicios financieros.", tags: ["Web + móvil", "Reglas de negocio", "APIs", "Fintech"], icon: "ph:credit-card-bold" },
+  { id: "core", index: "02", title: "Integración con Core Bancario Denarius", description: "APIs y endpoints para comunicar aplicaciones empresariales con el Core Bancario, facilitando consultas, validaciones y procesamiento de información transaccional.", tags: ["ASP.NET", ".NET Core", "REST", "Denarius"], icon: "ph:bank-bold" },
+  { id: "mail", index: "03", title: "Automatización inteligente de correos", description: "Workflows con n8n y agentes de IA para detectar, leer, interpretar y procesar correos, generar notificaciones y ejecutar acciones automáticas.", tags: ["n8n", "Agentes IA", "Telegram", "Webhooks"], icon: "ph:envelope-simple-open-bold" },
+  { id: "local-ai", index: "04", title: "Plataforma de IA autohospedada", description: "Infraestructura local de modelos de lenguaje con Ollama para automatización, análisis de información y protección de datos corporativos.", tags: ["Ollama", "Gemma", "Mistral", "DeepSeek"], icon: "ph:brain-bold" },
+  { id: "identity", index: "05", title: "Validación biométrica de identidad", description: "Integración de huella dactilar y reconocimiento facial mediante APIs y scripts de Biometrik para fortalecer procesos transaccionales.", tags: ["Biometrik", "Identidad", "Huella", "Face ID"], icon: "ph:fingerprint-bold" },
+  { id: "glpi", index: "06", title: "Gestión centralizada de servicios TI", description: "Implementación de GLPI para administrar tickets de soporte, activos tecnológicos, contratos y procesos de atención interna.", tags: ["GLPI", "Soporte", "Activos", "Procesos"], icon: "ph:lifebuoy-bold" },
+  { id: "transactional-web", index: "07", title: "Plataforma web transaccional", description: "Desarrollo e implementación del canal web transaccional de Cooperativa Alianza del Valle, con operaciones financieras seguras, trazables y escalables.", tags: ["Canal digital", "Seguridad", "Finanzas", "Escalabilidad"], icon: "ph:browser-bold" },
+  { id: "arcatek", index: "08", title: "Arcatek: monitoreo y antifraude", description: "Monitoreo de logs y trazabilidad en tiempo real, bloqueo de usuarios y dispositivos, validación de listas negras y reglas de control para pagos directos.", tags: ["Monitoreo", "Auditoría", "Antifraude", "Phishing"], icon: "ph:shield-check-bold" },
+  { id: "digital-analysts", index: "09", title: "Satélite de analistas digitales", description: "Revisión integral de solicitudes de crédito y cuentas, con biometría facial y dactilar, documentos PDF y flujos de aprobación o rechazo.", tags: ["Crédito", "Biometría", "Documentos", "Workflow"], icon: "ph:clipboard-text-bold" },
+  { id: "core-migration", index: "10", title: "Migración de Core Bancario", description: "Migración íntegra y estructurada de información histórica desde Cobis hacia Denarius, con intervención especializada sobre bases de datos.", tags: ["Cobis", "Denarius", "Migración", "Bases de datos"], icon: "ph:database-bold" },
+  { id: "investments", index: "11", title: "Portafolio de inversiones internas", description: "Sistema para registrar inversiones, controlar fondos y generar reportes y estructuras normativas RML, I01 e I02.", tags: ["Inversiones", "Reportes", "RML", "Cumplimiento"], icon: "ph:chart-line-up-bold" },
+  { id: "intelligent-bots", index: "12", title: "Bots inteligentes y analítica BI", description: "Bot de Telegram para consultar indicadores gerenciales con gráficos dinámicos y asistente web RAG entrenado con conocimiento institucional.", tags: ["Telegram", "RAG", "BI", "Qdrant"], icon: "ph:robot-bold" },
 ]
-
-const openProject = ref("credit")
-const toggleProject = (id: string) => { openProject.value = openProject.value === id ? "" : id }
 
 const timeline = [
-  { date: "AGOSTO 2015 - ACTUALIDAD", role: "Ingeniero de Software", company: "Cooperativa Alianza del Valle · Ecuador", description: "Análisis, desarrollo, integración, automatización, implementación y mantenimiento de soluciones tecnológicas para procesos internos y canales digitales.", points: ["Full stack", "Crédito digital", "Automatización", "APIs empresariales"] },
+  { date: "AGOSTO 2015 - ACTUALIDAD", role: "Analista de Tecnología e Información", company: "Cooperativa Alianza del Valle · Ecuador", description: "Desarrollo web transaccional, automatizaciones con n8n y Power Automate, integraciones con Core Bancario y despliegues de IA e infraestructura.", points: ["Desarrollo integral", "Crédito digital", "Automatización", "APIs empresariales"] },
+  { date: "FEBRERO 2015 - JULIO 2015", role: "Developer II", company: "Visonex · Ecuador", description: "Mantenimiento de aplicaciones empresariales y de un framework de reportes versionado en Team Foundation Server.", points: ["Mantenimiento", "Reportes", "TFS"] },
+  { date: "ABRIL 2012 - FEBRERO 2015", role: "Desarrollador", company: "Sifizsoft · Ecuador", description: "Desarrollo de módulos y soluciones de datos con Oracle PL/SQL, incluyendo paquetes, funciones y procedimientos almacenados.", points: ["Oracle", "PL/SQL", "Módulos empresariales"] },
+  { date: "SEPTIEMBRE 2011 - FEBRERO 2012", role: "Ayudante de Cátedra", company: "Universidad Politécnica Salesiana · Ecuador", description: "Preparación y desarrollo de clases, acompañamiento académico y supervisión de tareas estudiantiles.", points: ["Docencia", "Acompañamiento", "Tecnología"] },
+  { date: "SEPTIEMBRE 2010 - FEBRERO 2011", role: "Ayudante de Cátedra y Soporte", company: "Colegio Particular de las Américas · Ecuador", description: "Mantenimiento de laboratorios de cómputo, soporte de hardware y redes con fundamentos CCNA, además de apoyo docente.", points: ["Soporte", "Redes", "Hardware"] },
 ]
 
-const toolkit = [
-  { name: "C#", icon: "ph:brackets-curly-bold" },
-  { name: ".NET / ASP.NET", icon: "ph:terminal-window-bold" },
-  { name: "JavaScript", icon: "ph:file-js-bold" },
-  { name: "TypeScript", icon: "ph:code-bold" },
-  { name: "Vue.js", icon: "ph:browser-bold" },
-  { name: "Nuxt", icon: "ph:stack-bold" },
-  { name: "SQL Server", icon: "ph:database-bold" },
-  { name: "Docker", icon: "ph:cube-bold" },
-  { name: "n8n", icon: "ph:flow-arrow-bold" },
-  { name: "Power Automate", icon: "ph:lightning-bold" },
-  { name: "Ollama", icon: "ph:brain-bold" },
-  { name: "Whisper", icon: "ph:waveform-bold" },
-  { name: "Chatwoot", icon: "ph:chat-circle-dots-bold" },
-  { name: "Evolution API", icon: "ph:arrows-left-right-bold" },
-  { name: "Vapi", icon: "ph:phone-call-bold" },
-  { name: "GLPI", icon: "ph:ticket-bold" },
-  { name: "IIS", icon: "ph:hard-drives-bold" },
-  { name: "Git / GitHub", icon: "ph:git-branch-bold" },
-  { name: "Azure DevOps", icon: "ph:infinity-bold" },
-  { name: "Active Directory", icon: "ph:identification-card-bold" },
+const toolkit: Tool[] = [
+  { name: "C#", icon: "ph:brackets-curly-bold", group: "Construcción" },
+  { name: ".NET / ASP.NET", icon: "ph:terminal-window-bold", group: "Construcción" },
+  { name: "JavaScript", icon: "ph:file-js-bold", group: "Construcción" },
+  { name: "TypeScript", icon: "ph:code-bold", group: "Construcción" },
+  { name: "Vue.js", icon: "ph:browser-bold", group: "Construcción" },
+  { name: "Nuxt", icon: "ph:stack-bold", group: "Construcción" },
+  { name: "Tailwind CSS", icon: "ph:paint-brush-bold", group: "Construcción", featured: true },
+  { name: "Vuetify", icon: "ph:palette-bold", group: "Construcción", featured: true },
+  { name: "Bootstrap", icon: "ph:layout-bold", group: "Construcción", featured: true },
+  { name: "Visual Studio", icon: "ph:code-bold", group: "Construcción", featured: true },
+  { name: "Visual Studio Professional", icon: "ph:desktop-bold", group: "Construcción", featured: true },
+  { name: "Visual Studio Code", icon: "ph:code-bold", group: "Construcción", featured: true },
+  { name: "Cursor", icon: "ph:cursor-text-bold", group: "Construcción", featured: true },
+  { name: "OpenCode", icon: "ph:terminal-window-bold", group: "Construcción", featured: true },
+  { name: "SQL Server", icon: "ph:database-bold", group: "Datos y búsqueda" },
+  { name: "PostgreSQL", icon: "ph:database-bold", group: "Datos y búsqueda" },
+  { name: "Oracle Database", icon: "ph:database-bold", group: "Datos y búsqueda" },
+  { name: "Sybase", icon: "ph:database-bold", group: "Datos y búsqueda" },
+  { name: "MySQL", icon: "ph:database-bold", group: "Datos y búsqueda" },
+  { name: "Supabase", icon: "ph:cloud-bold", group: "Datos y búsqueda", featured: true },
+  { name: "Qdrant", icon: "ph:circles-three-plus-bold", group: "Datos y búsqueda", featured: true },
+  { name: "n8n", icon: "ph:flow-arrow-bold", group: "Automatización e IA" },
+  { name: "Power Automate", icon: "ph:lightning-bold", group: "Automatización e IA" },
+  { name: "Ollama", icon: "ph:brain-bold", group: "Automatización e IA" },
+  { name: "Whisper", icon: "ph:waveform-bold", group: "Automatización e IA" },
+  { name: "Codex", icon: "ph:sparkle-bold", group: "Automatización e IA", featured: true },
+  { name: "Claude AI", icon: "ph:robot-bold", group: "Automatización e IA", featured: true },
+  { name: "Claude Code", icon: "ph:code-block-bold", group: "Automatización e IA", featured: true },
+  { name: "Antigravity", icon: "ph:planet-bold", group: "Automatización e IA" },
+  { name: "Google Flow", icon: "ph:film-script-bold", group: "Automatización e IA" },
+  { name: "Veo 3", icon: "ph:video-camera-bold", group: "Automatización e IA" },
+  { name: "Whisk", icon: "ph:magic-wand-bold", group: "Automatización e IA" },
+  { name: "NotebookLM", icon: "ph:notebook-bold", group: "Automatización e IA" },
+  { name: "Chatwoot", icon: "ph:chat-circle-dots-bold", group: "Integración y operación" },
+  { name: "Evolution API", icon: "ph:arrows-left-right-bold", group: "Integración y operación" },
+  { name: "Vapi", icon: "ph:phone-call-bold", group: "Integración y operación" },
+  { name: "Postman", icon: "ph:paper-plane-tilt-bold", group: "Integración y operación", featured: true },
+  { name: "Apidog", icon: "ph:beaker-bold", group: "Integración y operación", featured: true },
+  { name: "Bruno", icon: "ph:flask-bold", group: "Integración y operación" },
+  { name: "Teams", icon: "ph:users-three-bold", group: "Integración y operación" },
+  { name: "Google Workspace", icon: "ph:google-logo-bold", group: "Integración y operación" },
+  { name: "Microsoft 365", icon: "ph:microsoft-outlook-logo-bold", group: "Integración y operación" },
+  { name: "Telegram API", icon: "ph:telegram-logo-bold", group: "Integración y operación" },
+  { name: "Anyway / Keos", icon: "ph:chat-circle-dots-bold", group: "Integración y operación" },
+  { name: "Flutter / Dart / Ionic", icon: "ph:device-mobile-bold", group: "Construcción" },
+  { name: "Java / C++ / PHP", icon: "ph:code-bold", group: "Construcción" },
+  { name: "Figma / Maze", icon: "ph:figma-logo-bold", group: "Construcción" },
+  { name: "Docker", icon: "ph:cube-bold", group: "Infraestructura" },
+  { name: "Dokploy / Portainer", icon: "ph:cloud-arrow-up-bold", group: "Infraestructura" },
+  { name: "Cloudflare", icon: "ph:cloud-bold", group: "Infraestructura" },
+  { name: "IIS", icon: "ph:hard-drives-bold", group: "Infraestructura" },
+  { name: "Git / GitHub", icon: "ph:git-branch-bold", group: "Infraestructura" },
+  { name: "Azure DevOps", icon: "ph:infinity-bold", group: "Infraestructura" },
+  { name: "Active Directory", icon: "ph:identification-card-bold", group: "Infraestructura" },
+  { name: "GLPI", icon: "ph:ticket-bold", group: "Infraestructura" },
+  { name: "FortiAuthenticator", icon: "ph:shield-check-bold", group: "Infraestructura" },
+  { name: "Redes CCNA / Hardware", icon: "ph:network-bold", group: "Infraestructura" },
+  { name: "SOLID / Scrum / ITIL", icon: "ph:strategy-bold", group: "Infraestructura" },
+]
+
+const toolkitGroups = ["Construcción", "Datos y búsqueda", "Automatización e IA", "Integración y operación", "Infraestructura"]
+
+const toolkitLogoMap: Record<string, BrandLogo> = {
+  "C#": svglLogos.csharp,
+  ".NET / ASP.NET": svglLogos.dotnet,
+  JavaScript: svglLogos.javascript,
+  TypeScript: svglLogos.typescript,
+  "Vue.js": svglLogos.vue,
+  Nuxt: svglLogos.nuxt,
+  "Tailwind CSS": svglLogos.tailwind,
+  Vuetify: svglLogos.vuetify,
+  Bootstrap: svglLogos.bootstrap,
+  "SQL Server": svglLogos.sqlServer,
+  PostgreSQL: svglLogos.postgresql,
+  "Oracle Database": svglLogos.oracle,
+  Supabase: svglLogos.supabase,
+  Qdrant: svglLogos.qdrant,
+  Docker: svglLogos.docker,
+  n8n: svglLogos.n8n,
+  Cursor: svglLogos.cursor,
+  OpenCode: svglLogos.opencode,
+  Codex: svglLogos.codex,
+  "Claude AI": svglLogos.claude,
+  "Claude Code": svglLogos.claude,
+  Postman: svglLogos.postman,
+  Apidog: svglLogos.apidog,
+  "Visual Studio": svglLogos.visualStudio,
+  "Visual Studio Professional": svglLogos.visualStudio,
+  "Visual Studio Code": svglLogos.visualStudioCode,
+  Teams: svglLogos.teams,
+  Ollama: svglLogos.ollama,
+  "Git / GitHub": svglLogos.git,
+}
+
+const toolkitWithLogos = toolkit.map((tool) => ({ ...tool, logo: toolkitLogoMap[tool.name] }))
+
+const education = [
+  { title: "Maestría en Desarrollo de Aplicaciones Web", detail: "Universidad Politécnica Salesiana · mayo de 2022 a mayo de 2023.", icon: "ph:graduation-cap-bold" },
+  { title: "Ingeniería de Sistemas", detail: "Universidad Politécnica Salesiana · 2006 a 2012.", icon: "ph:certificate-bold" },
+]
+
+const references = [
+  { title: "Experiencia verificable", detail: "Ingeniero de Software en Cooperativa Alianza del Valle desde agosto de 2015, Ecuador.", icon: "ph:buildings-bold" },
+  { title: "Referencias laborales", detail: "Disponibles a solicitud para cuidar la privacidad de las personas y compartir el contexto correcto.", icon: "ph:users-four-bold" },
+]
+
+const interests = [
+  { title: "IA local y agentes", detail: "Explorar modelos, herramientas y agentes que trabajen con contexto empresarial sin perder control sobre los datos.", icon: "ph:brain-bold" },
+  { title: "Automatización útil", detail: "Convertir tareas repetitivas en procesos observables que liberen tiempo y mejoren la operación.", icon: "ph:flow-arrow-bold" },
+  { title: "Sistemas que conectan", detail: "Diseñar puentes seguros entre personas, APIs, datos, identidad y plataformas que antes estaban aisladas.", icon: "ph:plugs-connected-bold" },
 ]
 
 const copied = ref(false)
@@ -104,97 +355,206 @@ const copySummary = async () => {
 <template>
   <div>
     <section id="inicio" class="hero" aria-labelledby="intro-title">
-      <div class="hero-grid" aria-hidden="true" />
+      <div class="hero-glow hero-glow--one" aria-hidden="true" />
+      <div class="hero-glow hero-glow--two" aria-hidden="true" />
       <div class="container hero-content">
-        <div>
-          <p class="eyebrow">Ingeniería de software · IA aplicada</p>
-          <h1 id="intro-title">Conecto sistemas complejos con decisiones <span>más inteligentes.</span></h1>
-          <p class="hero-intro">Ingeniero de Sistemas con maestría en Desarrollo de Aplicaciones Web y más de 11 años de experiencia creando software para el sector financiero, automatizando operaciones e integrando lo que otros sistemas no logran hablar.</p>
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true" /> Ingeniería de software · IA aplicada</p>
+          <h1 id="intro-title">
+            <span class="hero-title-line">Conecto sistemas</span>
+            <span class="hero-title-line">complejos con decisiones</span>
+            <span class="hero-title-line hero-title-accent">más inteligentes.</span>
+          </h1>
+          <p class="hero-intro">Ingeniero de Sistemas con maestría en Desarrollo de Aplicaciones Web y más de 11 años creando software para el sector financiero, automatizando operaciones e integrando plataformas que necesitan hablar entre sí.</p>
           <div class="hero-actions">
             <a class="btn-primary" href="#proyectos">Explorar proyectos <Icon name="ph:arrow-down-right-bold" aria-hidden="true" /></a>
-            <a class="btn-secondary" href="#contacto">Conversemos <Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
+            <NuxtLink class="btn-secondary" to="/hoja-de-vida">Ver hoja de vida <Icon name="ph:file-text-bold" aria-hidden="true" /></NuxtLink>
           </div>
           <div class="hero-proof" aria-label="Resumen profesional">
-            <div class="proof-item"><span class="status-dot" aria-hidden="true" /><span><strong>11+</strong>años de experiencia</span></div>
-            <div class="proof-item"><Icon name="ph:map-pin-line-bold" aria-hidden="true" /><span><strong>EC</strong>base en Ecuador</span></div>
-            <div class="proof-item"><Icon name="ph:circles-four-bold" aria-hidden="true" /><span><strong>360°</strong>visión de punta a punta</span></div>
+            <div class="proof-item proof-item--cyan"><Icon name="ph:code-bold" aria-hidden="true" /><span><strong>11+</strong>años de experiencia</span></div>
+            <div class="proof-item proof-item--sky"><Icon name="ph:map-pin-line-bold" aria-hidden="true" /><span><strong>Ecuador</strong>base profesional</span></div>
+            <div class="proof-item proof-item--emerald"><Icon name="ph:circles-four-bold" aria-hidden="true" /><span><strong>360°</strong>visión de punta a punta</span></div>
           </div>
         </div>
 
-        <div class="hero-console" aria-label="Resumen visual de capacidades">
-          <div class="console-top"><div class="console-dots" aria-hidden="true"><i /><i /><i /></div><span class="console-path">portafolio.sistema / señales</span></div>
-          <div class="console-body">
-            <p class="console-label">// perfil profesional</p>
-            <p class="console-title">software con <em>contexto</em>, no solo código.</p>
-            <div class="console-stack">
-              <div class="console-row"><span>eje_01</span><strong>Transaccional</strong><span class="row-value">+11a</span></div>
-              <div class="console-row"><span>eje_02</span><strong>Automatización</strong><span class="row-value">n8n</span></div>
-              <div class="console-row"><span>eje_03</span><strong>Inteligencia artificial</strong><span class="row-value">local</span></div>
-              <div class="console-row"><span>eje_04</span><strong>Integraciones</strong><span class="row-value">API</span></div>
-            </div>
-            <div class="console-foot"><span>estado: operativo</span><span>● construyendo lo siguiente</span></div>
+        <div class="hero-visual" aria-label="Retrato y ecosistema tecnológico" data-reveal style="--reveal-delay: 120ms">
+          <ThreeBackdrop />
+          <div class="hero-blob" aria-hidden="true" />
+          <div class="hero-ring hero-ring--outer" aria-hidden="true" />
+          <div class="hero-ring hero-ring--inner" aria-hidden="true" />
+          <div class="hero-avatar">
+            <img class="hero-avatar-image" src="/images/perfil-recorte-v2.png" alt="Retrato profesional del ingeniero de software" loading="eager" fetchpriority="high" />
+          </div>
+
+          <div class="hero-brand-orbit" aria-label="Tecnologías principales">
+            <span v-for="(brand, index) in heroBrands" :key="brand.name" class="hero-brand-chip" :class="`hero-brand-chip--${index + 1}`" :title="brand.name">
+              <img :src="logoFor(brand)" :alt="`${brand.name} logo`" />
+            </span>
+          </div>
+
+          <div class="hero-float-card hero-float-card--role">
+            <span class="hero-card-icon hero-card-icon--cyan"><Icon name="ph:brackets-curly-bold" aria-hidden="true" /></span>
+            <span><small>Perfil</small><strong>Ingeniero de software</strong></span>
+          </div>
+          <div class="hero-float-card hero-float-card--years">
+            <strong>11+</strong><span>años creando<br />soluciones reales</span>
+          </div>
+          <div class="hero-float-card hero-float-card--focus">
+            <span class="hero-card-icon hero-card-icon--emerald"><Icon name="ph:sparkle-bold" aria-hidden="true" /></span>
+            <span><small>Enfoque</small><strong>Automatización e IA</strong></span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-wave" aria-hidden="true" />
+    </section>
+
+    <section class="hero-tech-carousel" aria-labelledby="technology-carousel-title">
+      <div class="container">
+        <div class="hero-tech-carousel-heading">
+          <p id="technology-carousel-title" class="section-kicker">Tecnologías con las que construyo</p>
+          <span>Desarrollo · datos · automatización · IA</span>
+        </div>
+        <div class="tech-marquee" aria-label="Carrusel de tecnologías">
+          <div class="tech-marquee-track">
+            <span v-for="(brand, index) in carouselLoop" :key="`${brand.name}-${index}`" class="tech-marquee-item">
+              <img :src="logoFor(brand)" :alt="`${brand.name} logo`" loading="eager" />
+              <strong>{{ brand.name }}</strong>
+            </span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="sobre-mi" class="section" aria-labelledby="about-title">
+    <section id="ruta" class="section section-route" aria-labelledby="route-title">
+      <div class="container">
+        <div class="route-heading" data-reveal>
+          <div>
+            <p class="section-kicker">Mapa del portafolio</p>
+            <h2 id="route-title">Conoce el sistema detrás de <span>cada solución.</span></h2>
+          </div>
+          <p>Elige una coordenada y recorre el perfil desde la perspectiva que más te interese.</p>
+        </div>
+        <div class="route-grid">
+          <a v-for="(link, index) in sectionLinks" :key="link.href" :href="link.href" class="route-card" data-reveal :style="{ '--reveal-delay': `${index * 45}ms` }">
+            <span class="route-card-top"><span>{{ link.number }}</span><Icon :name="link.icon" aria-hidden="true" /></span>
+            <strong>{{ link.title }}</strong>
+            <span>{{ link.text }}</span>
+            <Icon class="route-card-arrow" name="ph:arrow-up-right-bold" aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre-mi" class="section section-light" aria-labelledby="about-title">
       <div class="container">
         <div class="section-heading"><div><p class="section-kicker">01 · sobre mí</p><h2 id="about-title">Traduzco problemas de negocio en <span>software que responde.</span></h2></div><p>La mejor solución técnica es la que mejora el trabajo de las personas y sigue funcionando cuando el contexto cambia.</p></div>
-        <div class="about-layout">
+        <div class="about-layout" data-reveal>
           <p class="about-lead">Mi trabajo vive en la intersección entre <em>producto, operación y tecnología.</em></p>
-          <div class="about-copy"><p>He participado en todo el ciclo: entender el problema, diseñar la arquitectura, construir la experiencia, conectar sistemas, publicar la aplicación y acompañarla en producción.</p><p>Mi especialidad es hacer que sistemas críticos - financieros, de identidad, mensajería y soporte - se comuniquen con seguridad y claridad.</p><div class="about-pills"><span v-for="pill in ['Full stack', 'Arquitectura API', 'Automatización', 'IA autohospedada', 'Seguridad aplicada']" :key="pill" class="pill"><Icon name="ph:check-circle-bold" aria-hidden="true" />{{ pill }}</span></div></div>
+          <div class="about-copy"><p>He participado en todo el ciclo: entender el problema, diseñar la arquitectura, construir la experiencia, conectar sistemas, publicar la aplicación y acompañarla en producción.</p><p>Mi especialidad es hacer que sistemas críticos - financieros, de identidad, mensajería y soporte - se comuniquen con seguridad y claridad.</p><div class="about-pills"><span v-for="pill in ['Desarrollo integral', 'Arquitectura API', 'Automatización', 'IA autohospedada', 'Seguridad aplicada']" :key="pill" class="pill"><Icon name="ph:check-circle-bold" aria-hidden="true" />{{ pill }}</span></div><div class="about-facts"><div><span>Base</span><strong>Ecuador</strong></div><div><span>Perfil</span><strong>Ingeniero de Sistemas</strong></div><div><span>Enfoque</span><strong>Software · automatización · IA</strong></div><div><span>Contacto</span><strong>Disponible por correo</strong></div></div></div>
         </div>
-        <div class="metric-strip"><div v-for="stat in stats" :key="stat.value" class="metric"><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></div></div>
+        <div class="metric-strip" data-reveal><div v-for="(stat, index) in stats" :key="stat.value" class="metric" :style="{ '--reveal-delay': `${index * 70}ms` }"><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></div></div>
       </div>
     </section>
 
-    <section id="especialidades" class="section section-alt" aria-labelledby="skills-title">
+    <section id="especialidades" class="section section-dark" aria-labelledby="skills-title">
       <div class="container">
         <div class="section-heading"><div><p class="section-kicker">02 · especialidades</p><h2 id="skills-title">Una caja de herramientas para <span>mover sistemas.</span></h2></div><p>Conocimiento aplicado en las capas que hacen que una plataforma empresarial sea útil, segura y mantenible.</p></div>
         <div class="expertise-wrap">
           <div class="filter-list" role="tablist" aria-label="Filtrar especialidades">
             <button v-for="filter in skillFilters" :key="filter" type="button" class="filter-btn" :class="{ 'is-active': activeSkillFilter === filter }" role="tab" :aria-selected="activeSkillFilter === filter" @click="activeSkillFilter = filter"><span>{{ filter }}</span><small>{{ filter === 'Todos' ? skills.length : skills.filter((skill) => skill.group === filter).length }}</small></button>
           </div>
-          <div class="skill-grid"><article v-for="skill in filteredSkills" :key="skill.name" class="skill-card"><span class="skill-icon"><Icon :name="skill.icon" aria-hidden="true" /></span><h3>{{ skill.name }}</h3><p>{{ skill.description }}</p></article></div>
+          <div class="skill-grid"><article v-for="(skill, index) in filteredSkills" :key="skill.name" class="skill-card" data-reveal :style="{ '--reveal-delay': `${Math.min(index, 6) * 65}ms` }"><span class="skill-icon" :class="{ 'skill-icon--stack': skill.logos && skill.logos.length > 1 }"><span v-if="skill.logos" class="skill-logo-stack"><img v-for="(logo, logoIndex) in skill.logos" :key="`${skill.name}-${logoIndex}`" class="skill-logo" :src="logoFor({ logo })" :alt="`${skill.name} logo ${logoIndex + 1}`" loading="lazy" /></span><Icon v-else :name="skill.icon" aria-hidden="true" /></span><h3>{{ skill.name }}</h3><p>{{ skill.description }}</p></article></div>
         </div>
       </div>
     </section>
 
-    <section class="section section-dark" aria-labelledby="focus-title">
+    <section class="section section-light" aria-labelledby="focus-title">
       <div class="container">
         <div class="section-heading"><div><p class="section-kicker">03 · cómo aporto</p><h2 id="focus-title">De la idea a una solución <span>operable.</span></h2></div><p>Una mirada integral: la tecnología tiene que resolver hoy sin convertirse en el problema de mañana.</p></div>
-        <div class="focus-grid"><article v-for="area in focusAreas" :key="area.number" class="focus-card"><span class="focus-number">{{ area.number }}</span><Icon :name="area.icon" aria-hidden="true" /><h3>{{ area.title }}</h3><p>{{ area.text }}</p></article></div>
+        <div class="focus-showcase">
+          <figure class="focus-visual" data-reveal>
+            <img src="/images/ecosistema-tecnologico-v1.png" alt="Ilustración tridimensional de un ecosistema conectado de software, datos, seguridad e inteligencia artificial" loading="lazy" />
+            <figcaption><span><Icon name="ph:sparkle-bold" aria-hidden="true" /> Ecosistema conectado</span><strong>Datos, identidad, automatización e IA trabajando como una sola plataforma.</strong></figcaption>
+          </figure>
+          <div class="focus-grid"><article v-for="(area, index) in focusAreas" :key="area.number" class="focus-card" data-reveal :style="{ '--reveal-delay': `${index * 80}ms` }"><span class="focus-number">{{ area.number }}</span><Icon :name="area.icon" aria-hidden="true" /><h3>{{ area.title }}</h3><p>{{ area.text }}</p></article></div>
+        </div>
       </div>
     </section>
 
     <section id="proyectos" class="section section-dark" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-heading"><div><p class="section-kicker">04 · proyectos destacados</p><h2 id="projects-title">Problemas reales, <span>impacto medible.</span></h2></div><p>Una selección del tipo de sistemas, integraciones y automatizaciones que he llevado a producción.</p></div>
-        <div class="project-list">
-          <article v-for="project in projects" :key="project.id" class="project-item">
-            <button class="project-toggle" type="button" :aria-expanded="openProject === project.id" @click="toggleProject(project.id)"><span class="project-index">{{ project.index }}</span><span class="project-title">{{ project.title }}</span><Icon name="ph:plus-bold" aria-hidden="true" /></button>
-            <div v-if="openProject === project.id" class="project-detail"><p>{{ project.description }}</p><div class="project-tags"><span v-for="tag in project.tags" :key="tag">{{ tag }}</span></div></div>
+        <div class="project-bento">
+          <article v-for="(project, index) in projects" :key="project.id" class="project-card" data-reveal :style="{ '--reveal-delay': `${Math.min(index, 5) * 55}ms` }">
+            <div class="project-card-top"><span class="project-index">{{ project.index }}</span><span class="project-card-icon"><Icon :name="project.icon" aria-hidden="true" /></span></div>
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            <div class="project-tags"><span v-for="tag in project.tags" :key="tag">{{ tag }}</span></div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="trayectoria" class="section" aria-labelledby="timeline-title">
+    <section id="trayectoria" class="section section-light" aria-labelledby="timeline-title">
       <div class="container">
         <div class="section-heading"><div><p class="section-kicker">05 · trayectoria</p><h2 id="timeline-title">Más de una década <span>aprendiendo en producción.</span></h2></div><p>Experiencia cercana al negocio, al usuario y a la realidad operativa de una institución financiera.</p></div>
-        <div class="timeline"><article v-for="item in timeline" :key="item.date" class="timeline-item"><span class="timeline-marker" aria-hidden="true" /><div class="timeline-date">{{ item.date }}</div><div class="timeline-content"><h3>{{ item.role }}</h3><h4>{{ item.company }}</h4><p>{{ item.description }}</p><div class="timeline-points"><span v-for="point in item.points" :key="point">{{ point }}</span></div></div></article></div>
+        <div class="timeline" data-reveal><article v-for="item in timeline" :key="item.date" class="timeline-item"><span class="timeline-marker" aria-hidden="true" /><div class="timeline-date">{{ item.date }}</div><div class="timeline-content"><h3>{{ item.role }}</h3><h4>{{ item.company }}</h4><p>{{ item.description }}</p><div class="timeline-points"><span v-for="point in item.points" :key="point">{{ point }}</span></div></div></article></div>
       </div>
     </section>
 
-    <section class="section section-dark" aria-labelledby="toolkit-title">
-      <div class="container toolkit-layout"><div class="toolkit-copy"><p class="section-kicker">06 · tecnologías</p><h2 id="toolkit-title">Tecnologías que <span>conozco de verdad.</span></h2><p>No es una lista de moda: son herramientas con las que he diseñado, integrado, desplegado, depurado y mantenido soluciones empresariales.</p><span class="toolkit-note"><Icon name="ph:arrow-down-right-bold" aria-hidden="true" /> Explora el contexto de cada una en las especialidades</span></div><div class="toolkit-grid"><span v-for="tool in toolkit" :key="tool.name" class="tool-chip"><Icon :name="tool.icon" aria-hidden="true" />{{ tool.name }}</span></div></div>
+    <section id="tecnologias" class="section section-dark" aria-labelledby="toolkit-title">
+      <div class="container toolkit-layout">
+        <div class="toolkit-copy" data-reveal>
+          <p class="section-kicker">06 · tecnologías</p>
+          <h2 id="toolkit-title">Tecnologías que <span>conozco de verdad.</span></h2>
+          <p>No es una lista de moda: son herramientas con las que he diseñado, integrado, desplegado, depurado y mantenido soluciones empresariales.</p>
+          <span class="toolkit-note"><Icon name="ph:arrow-down-right-bold" aria-hidden="true" /> Explora el contexto de cada una en las especialidades</span>
+        </div>
+        <div class="toolkit-groups">
+          <div v-for="(group, groupIndex) in toolkitGroups" :key="group" class="toolkit-group" data-reveal :style="{ '--reveal-delay': `${groupIndex * 80}ms` }">
+            <div class="toolkit-group-heading"><span>{{ String(groupIndex + 1).padStart(2, '0') }}</span><strong>{{ group }}</strong></div>
+            <div class="toolkit-grid">
+              <span v-for="(tool, index) in toolkitWithLogos.filter((item) => item.group === group)" :key="tool.name" class="tool-chip" :class="{ 'tool-chip--featured': tool.featured }" data-reveal :style="{ '--reveal-delay': `${Math.min(index, 8) * 35}ms` }">
+                <img v-if="tool.logo" class="tool-logo" :src="logoFor(tool)" :alt="`${tool.name} logo`" loading="lazy" />
+                <Icon v-else :name="tool.icon" aria-hidden="true" />
+                {{ tool.name }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" aria-label="Formación, referencias e intereses">
+      <div class="container profile-extras">
+        <article id="formacion" class="profile-panel" data-reveal>
+          <div class="profile-panel-heading"><span class="section-kicker">07 · formación</span><Icon name="ph:graduation-cap-bold" aria-hidden="true" /></div>
+          <h2>La base para <span>seguir aprendiendo.</span></h2>
+          <div class="profile-list">
+            <div v-for="item in education" :key="item.title" class="profile-list-item"><Icon :name="item.icon" aria-hidden="true" /><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></div>
+          </div>
+        </article>
+        <article id="referencias" class="profile-panel profile-panel--accent" data-reveal style="--reveal-delay: 90ms">
+          <div class="profile-panel-heading"><span class="section-kicker">08 · referencias</span><Icon name="ph:seal-check-bold" aria-hidden="true" /></div>
+          <h2>Confianza construida <span>en producción.</span></h2>
+          <div class="profile-list">
+            <div v-for="item in references" :key="item.title" class="profile-list-item"><Icon :name="item.icon" aria-hidden="true" /><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></div>
+          </div>
+        </article>
+        <article id="intereses" class="profile-panel" data-reveal style="--reveal-delay: 180ms">
+          <div class="profile-panel-heading"><span class="section-kicker">09 · intereses</span><Icon name="ph:compass-tool-bold" aria-hidden="true" /></div>
+          <h2>Lo que me mueve a <span>seguir construyendo.</span></h2>
+          <div class="profile-list">
+            <div v-for="item in interests" :key="item.title" class="profile-list-item"><Icon :name="item.icon" aria-hidden="true" /><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="contacto" class="contact-section" aria-labelledby="contact-title">
-      <div class="container contact-box">
+      <div class="container contact-box" data-reveal>
         <div>
-          <p class="section-kicker">07 · contacto</p>
+          <p class="section-kicker">10 · contacto</p>
           <h2 id="contact-title">¿Qué sistema podemos hacer <em>más inteligente?</em></h2>
           <p class="contact-copy">Si el reto cruza software, operación, integración o IA, conversemos. Puedo ayudarte a aterrizar el problema, identificar el camino y construir una solución que se pueda sostener.</p>
         </div>
