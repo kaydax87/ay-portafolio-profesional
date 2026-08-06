@@ -4,6 +4,14 @@ export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   buildDir: ".nuxt",
   ssr: true,
+  runtimeConfig: {
+    // Private values: available only in Nitro/server routes, never in the browser bundle.
+    n8nChatWebhookUrl: process.env.NUXT_N8N_CHAT_WEBHOOK_URL || "https://n8n-app.transformaia.com/webhook/020cab6d-c1b5-4573-ac16-07ae1e5e3453/chat",
+    n8nChatBasicUser: process.env.NUXT_N8N_CHAT_BASIC_USER || "",
+    n8nChatBasicPassword: process.env.NUXT_N8N_CHAT_BASIC_PASSWORD || "",
+    // Used only if the n8n trigger is a regular Webhook with Header Auth.
+    n8nChatToken: process.env.NUXT_N8N_CHAT_TOKEN || "",
+  },
   devtools: { enabled: true },
   srcDir: "app",
   app: {

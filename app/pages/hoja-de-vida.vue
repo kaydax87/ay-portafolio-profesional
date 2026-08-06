@@ -222,6 +222,7 @@ const projects = [
             <a href="mailto:afyambaa@outlook.com"><img class="cv-brand-icon" :src="cvLogos.outlook" alt="" /> afyambaa@outlook.com</a>
             <a href="https://wa.me/593958888872" target="_blank" rel="noreferrer"><img class="cv-brand-icon" :src="cvLogos.whatsapp" alt="" /> 095 888 8872</a>
             <a href="https://www.linkedin.com/in/alex-yamba-69913a187/" target="_blank" rel="noreferrer"><img class="cv-brand-icon" :src="cvLogos.linkedin" alt="" /> LinkedIn</a>
+            <a href="https://ay-portafolio-profesional.transformaia.com" target="_blank" rel="noreferrer"><Icon name="ph:globe-bold" aria-hidden="true" /> Portafolio web</a>
             <span><Icon name="ph:map-pin-bold" mode="svg" aria-hidden="true" /> Quito, Ecuador</span>
           </div>
         </div>
