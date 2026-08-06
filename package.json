@@ -2,6 +2,7 @@
   "name": "ay-portafolio-profesional",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@11.7.0",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
