@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useHead({
-  title: "Ingeniería de software | Portafolio profesional",
+  title: "AY Ingeniería de software | Portafolio profesional",
   meta: [
     {
       name: "description",
@@ -639,13 +639,13 @@ const copySummary = async () => {
       <div class="hero-glow hero-glow--two" aria-hidden="true" />
       <div class="container hero-content">
         <div class="hero-copy" data-reveal>
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true" /> Ingeniería de software · Consultoría · Liderazgo técnico · IA aplicada</p>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true" /> Ingeniería de software · Sistemas empresariales · IA aplicada</p>
           <h1 id="intro-title">
             <span class="hero-title-line">Conecto sistemas</span>
             <span class="hero-title-line">complejos con decisiones</span>
             <span class="hero-title-line hero-title-accent">más inteligentes.</span>
           </h1>
-          <p class="hero-intro">Ingeniero de Sistemas, desarrollador full stack, consultor y líder técnico, con maestría en Desarrollo de Aplicaciones Web y más de 11 años transformando problemas de negocio en software, automatizaciones e integraciones que funcionan.</p>
+          <p class="hero-intro">Conecto estrategia, operación y tecnología para alinear equipos y convertir problemas complejos en sistemas, automatizaciones e integraciones que funcionan. Con más de 11 años en el sector financiero y una maestría en Desarrollo de Aplicaciones Web, llevo cada reto desde la idea hasta su evolución en producción.</p>
           <div class="hero-actions">
             <a class="btn-primary" href="#proyectos">Explorar proyectos <Icon name="ph:arrow-down-right-bold" aria-hidden="true" /></a>
             <NuxtLink class="btn-secondary" to="/hoja-de-vida">Ver hoja de vida <Icon name="ph:file-text-bold" aria-hidden="true" /></NuxtLink>
