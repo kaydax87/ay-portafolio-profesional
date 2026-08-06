@@ -1,0 +1,9 @@
+{
+  "pid": 39748,
+  "startedAt": 1786046938317,
+  "command": "dev",
+  "cwd": "D:/ay-portafolio-profesional/--host",
+  "port": 3000,
+  "hostname": "::",
+  "url": "http://localhost:3000"
+}
