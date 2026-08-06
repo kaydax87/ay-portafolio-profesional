@@ -653,7 +653,7 @@ h2 span {
 
 .hero-blob {
   position: absolute;
-  inset: 11% 7% 5% 8%;
+  inset: -2% 7% 18% 8%;
   z-index: -2;
   border-radius: 48% 52% 62% 38% / 43% 42% 58% 57%;
   background: conic-gradient(from 210deg, color-mix(in srgb, var(--cyan) 46%, var(--surface)), color-mix(in srgb, var(--sky) 30%, var(--surface-strong)), color-mix(in srgb, var(--emerald) 38%, var(--surface)), color-mix(in srgb, var(--teal) 44%, var(--surface)), color-mix(in srgb, var(--cyan) 46%, var(--surface)));
@@ -3858,7 +3858,7 @@ html.has-js .hero-console[data-reveal].is-visible {
   }
 
   .hero-blob {
-    inset: 13% 4% 4%;
+    inset: -5% 4% 22%;
   }
 
   .hero-cutout {
