@@ -13,6 +13,7 @@ const chatOpen = ref(false)
 const chatDraft = ref("")
 const chatSending = ref(false)
 const chatSessionId = ref("")
+const chatMessagesEl = ref<HTMLElement | null>(null)
 const chatMessages = ref<ChatMessage[]>([
   {
     role: "assistant",
@@ -67,6 +68,14 @@ const extractChatText = (payload: unknown): string => {
   return ""
 }
 
+const scrollChatToBottom = (behavior: ScrollBehavior = "smooth") => {
+  nextTick(() => {
+    const element = chatMessagesEl.value
+    if (!element) return
+    element.scrollTo({ top: element.scrollHeight, behavior })
+  })
+}
+
 const sendChatMessage = async () => {
   const question = chatDraft.value.trim()
   if (!question || chatSending.value) return
@@ -75,6 +84,7 @@ const sendChatMessage = async () => {
   chatMessages.value.push({ role: "user", text: question })
   chatDraft.value = ""
   chatSending.value = true
+  scrollChatToBottom("auto")
 
   try {
     const payload = await $fetch(chatApiUrl, {
@@ -97,6 +107,7 @@ const sendChatMessage = async () => {
     })
   } finally {
     chatSending.value = false
+    scrollChatToBottom()
   }
 }
 
@@ -116,6 +127,14 @@ onBeforeUnmount(() => {
 watch(() => route.hash, () => {
   menuOpen.value = false
 })
+
+watch(chatOpen, (isOpen) => {
+  if (isOpen) scrollChatToBottom("auto")
+})
+
+watch(chatMessages, () => {
+  scrollChatToBottom()
+}, { deep: true, flush: "post" })
 </script>
 
 <template>
@@ -222,7 +241,7 @@ watch(() => route.hash, () => {
             </button>
           </header>
 
-          <div class="chatbot-messages" aria-live="polite">
+          <div ref="chatMessagesEl" class="chatbot-messages" aria-live="polite">
             <div v-for="(message, index) in chatMessages" :key="`${message.role}-${index}`" class="chatbot-message" :class="`chatbot-message--${message.role}`">
               {{ message.text }}
             </div>
