@@ -1,0 +1,9 @@
+.git
+.gitignore
+.npm-cache
+.nuxt
+.output
+dist
+node_modules
+.env
+.env.*
