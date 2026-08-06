@@ -31,7 +31,6 @@ const svglLogos = {
   n8n: "https://svgl.app/library/n8n.svg",
   supabase: "https://svgl.app/library/supabase.svg",
   postgresql: "https://svgl.app/library/postgresql.svg",
-  oracle: "https://svgl.app/library/oracle.svg",
   qdrant: {
     light: "https://svgl.app/library/qdrant-icon-light.svg",
     dark: "https://svgl.app/library/qdrant-icon-dark.svg",
@@ -54,6 +53,39 @@ const svglLogos = {
   visualStudio: "https://svgl.app/library/visual-studio.svg",
   visualStudioCode: "https://svgl.app/library/vscode.svg",
   teams: "https://svgl.app/library/microsoft-teams.svg",
+  microsoft: "https://svgl.app/library/microsoft.svg",
+  outlook: "https://api.iconify.design/simple-icons/microsoftoutlook.svg?color=%230078D4",
+  microsoftTodo: "https://svgl.app/library/microsoft-todo.svg",
+  powerToys: "https://svgl.app/library/powertoys.svg",
+  whatsapp: "https://cdn.simpleicons.org/whatsapp/25D366",
+  linkedin: "https://svgl.app/library/linkedin.svg",
+  pdf: "https://cdn.simpleicons.org/adobeacrobatreader/EC1C24",
+  nodejs: "https://cdn.simpleicons.org/nodedotjs/5FA04E",
+  googleCloud: "https://svgl.app/library/google-cloud.svg",
+  cloudflare: "https://svgl.app/library/cloudflare.svg",
+  googleDrive: "https://cdn.simpleicons.org/googledrive/4285F4",
+  oneDrive: "https://svgl.app/library/microsoft-onedrive.svg",
+  notion: "https://svgl.app/library/notion.svg",
+  antigravity: "https://svgl.app/library/antigravity.svg",
+  whisperX: "https://api.iconify.design/mdi/microphone.svg",
+  openRouter: "https://cdn.simpleicons.org/openrouter/6366F1",
+  qwen: "https://cdn.simpleicons.org/qwen/615EFF",
+  anthropic: "https://cdn.simpleicons.org/anthropic/D97757",
+  chatgpt: "https://svgl.app/library/openai.svg",
+  gemini: "https://svgl.app/library/gemini.svg",
+  deepseek: "https://cdn.simpleicons.org/deepseek/4D6BFE",
+  openWebUi: "https://raw.githubusercontent.com/open-webui/open-webui/main/static/favicon.png",
+  huggingface: "https://cdn.simpleicons.org/huggingface/FFD21E",
+  mistral: "https://cdn.simpleicons.org/mistralai/FF7000",
+  markdown: "https://cdn.simpleicons.org/markdown/FFFFFF",
+  androidStudio: "https://cdn.simpleicons.org/androidstudio/3DDC84",
+  bitwarden: "https://svgl.app/library/bitwarden.svg",
+  dokploy: "https://raw.githubusercontent.com/Dokploy/dokploy/canary/apps/dokploy/public/logo.svg",
+  coolify: "https://cdn.simpleicons.org/coolify/6B7280",
+  portainer: "https://cdn.simpleicons.org/portainer/13BEF9",
+  glpi: "https://raw.githubusercontent.com/glpi-project/glpi/master/public/pics/logos/logo-GLPI-100-black.png",
+  odoo: "https://cdn.simpleicons.org/odoo/714B67",
+  sybase: "https://cdn.simpleicons.org/sap/008FD3",
   ollama: {
     light: "https://svgl.app/library/ollama_light.svg",
     dark: "https://svgl.app/library/ollama_dark.svg",
@@ -62,41 +94,80 @@ const svglLogos = {
 }
 
 const heroBrands = [
+  { name: "C#", logo: svglLogos.csharp },
+  { name: ".NET", logo: svglLogos.dotnet },
+  { name: "Vue", logo: svglLogos.vue },
+  { name: "SQL Server", logo: svglLogos.sqlServer },
   { name: "Nuxt", logo: svglLogos.nuxt },
-  { name: "Docker", logo: svglLogos.docker },
-  { name: "n8n", logo: svglLogos.n8n },
-  { name: "Ollama", logo: svglLogos.ollama },
-  { name: "Supabase", logo: svglLogos.supabase },
-  { name: "PostgreSQL", logo: svglLogos.postgresql },
+  { name: "Anthropic", logo: svglLogos.anthropic },
+  { name: "ChatGPT", logo: svglLogos.chatgpt },
+  { name: "Gemini", logo: svglLogos.gemini },
 ]
 
-const carouselBrands = [
-  { name: "C#", logo: svglLogos.csharp, href: "https://learn.microsoft.com/dotnet/csharp/" },
-  { name: ".NET", logo: svglLogos.dotnet, href: "https://dotnet.microsoft.com/" },
-  { name: "JavaScript", logo: svglLogos.javascript, href: "https://developer.mozilla.org/docs/Web/JavaScript" },
-  { name: "TypeScript", logo: svglLogos.typescript, href: "https://www.typescriptlang.org/" },
-  { name: "Vue", logo: svglLogos.vue, href: "https://vuejs.org/" },
-  { name: "Nuxt", logo: svglLogos.nuxt, href: "https://nuxt.com/" },
-  { name: "Tailwind CSS", logo: svglLogos.tailwind, href: "https://tailwindcss.com/" },
-  { name: "Vuetify", logo: svglLogos.vuetify, href: "https://vuetifyjs.com/" },
-  { name: "Bootstrap", logo: svglLogos.bootstrap, href: "https://getbootstrap.com/" },
-  { name: "Yarn", logo: svglLogos.yarn, href: "https://yarnpkg.com/" },
-  { name: "pnpm", logo: svglLogos.pnpm, href: "https://pnpm.io/" },
-  { name: "Docker", logo: svglLogos.docker, href: "https://www.docker.com/" },
-  { name: "n8n", logo: svglLogos.n8n, href: "https://n8n.io/" },
-  { name: "Supabase", logo: svglLogos.supabase, href: "https://supabase.com/" },
-  { name: "PostgreSQL", logo: svglLogos.postgresql, href: "https://www.postgresql.org/" },
-  { name: "Qdrant", logo: svglLogos.qdrant, href: "https://qdrant.tech/" },
-  { name: "Codex", logo: svglLogos.codex, href: "https://openai.com/codex/" },
-  { name: "Claude AI", logo: svglLogos.claude, href: "https://www.anthropic.com/claude" },
-  { name: "OpenCode", logo: svglLogos.opencode, href: "https://opencode.ai/" },
-  { name: "Cursor", logo: svglLogos.cursor, href: "https://cursor.com/" },
-  { name: "Postman", logo: svglLogos.postman, href: "https://www.postman.com/" },
-  { name: "Apidog", logo: svglLogos.apidog, href: "https://apidog.com/" },
-  { name: "Ollama", logo: svglLogos.ollama, href: "https://ollama.com/" },
+const carouselRows = [
+  {
+    label: "Desarrollo full stack",
+    brands: [
+      { name: "C#", logo: svglLogos.csharp, href: "https://learn.microsoft.com/dotnet/csharp/" },
+      { name: ".NET", logo: svglLogos.dotnet, href: "https://dotnet.microsoft.com/" },
+      { name: "JavaScript", logo: svglLogos.javascript, href: "https://developer.mozilla.org/docs/Web/JavaScript" },
+      { name: "TypeScript", logo: svglLogos.typescript, href: "https://www.typescriptlang.org/" },
+      { name: "Node.js", logo: svglLogos.nodejs, href: "https://nodejs.org/" },
+      { name: "Vue", logo: svglLogos.vue, href: "https://vuejs.org/" },
+      { name: "Nuxt", logo: svglLogos.nuxt, href: "https://nuxt.com/" },
+      { name: "Tailwind CSS", logo: svglLogos.tailwind, href: "https://tailwindcss.com/" },
+      { name: "Vuetify", logo: svglLogos.vuetify, href: "https://vuetifyjs.com/" },
+      { name: "Bootstrap", logo: svglLogos.bootstrap, href: "https://getbootstrap.com/" },
+      { name: "Markdown", logo: svglLogos.markdown, href: "https://www.markdownguide.org/" },
+      { name: "Android Studio", logo: svglLogos.androidStudio, href: "https://developer.android.com/studio" },
+    ],
+  },
+  {
+    label: "Microsoft, IA y automatización",
+    brands: [
+      { name: "Microsoft", logo: svglLogos.microsoft, href: "https://www.microsoft.com/" },
+      { name: "Outlook", logo: svglLogos.outlook, href: "https://outlook.live.com/" },
+      { name: "Power Automate", logo: svglLogos.microsoft, href: "https://www.microsoft.com/microsoft-365/business/automate" },
+      { name: "PowerToys", logo: svglLogos.powerToys, href: "https://learn.microsoft.com/windows/powertoys/" },
+      { name: "Microsoft To Do", logo: svglLogos.microsoftTodo, href: "https://to-do.office.com/" },
+      { name: "OpenRouter", logo: svglLogos.openRouter, href: "https://openrouter.ai/" },
+      { name: "Qwen", logo: svglLogos.qwen, href: "https://qwenlm.github.io/" },
+      { name: "Anthropic", logo: svglLogos.anthropic, href: "https://www.anthropic.com/" },
+      { name: "ChatGPT", logo: svglLogos.chatgpt, href: "https://chatgpt.com/" },
+      { name: "Gemini", logo: svglLogos.gemini, href: "https://gemini.google.com/" },
+      { name: "Google Antigravity", logo: svglLogos.antigravity, href: "https://antigravity.google/" },
+      { name: "Whisper-X", logo: svglLogos.whisperX, href: "https://github.com/m-bain/whisperX" },
+      { name: "DeepSeek", logo: svglLogos.deepseek, href: "https://www.deepseek.com/" },
+      { name: "Mistral", logo: svglLogos.mistral, href: "https://mistral.ai/" },
+      { name: "Hugging Face", logo: svglLogos.huggingface, href: "https://huggingface.co/" },
+    ],
+  },
+  {
+    label: "Datos, nube y operación",
+    brands: [
+      { name: "Docker", logo: svglLogos.docker, href: "https://www.docker.com/" },
+      { name: "n8n", logo: svglLogos.n8n, href: "https://n8n.io/" },
+      { name: "Supabase", logo: svglLogos.supabase, href: "https://supabase.com/" },
+      { name: "PostgreSQL", logo: svglLogos.postgresql, href: "https://www.postgresql.org/" },
+      { name: "SQL Server", logo: svglLogos.sqlServer, href: "https://www.microsoft.com/sql-server" },
+      { name: "Sybase", logo: svglLogos.sybase, href: "https://www.sap.com/products/technology-platform/sybase-ase.html" },
+      { name: "Google Cloud", logo: svglLogos.googleCloud, href: "https://cloud.google.com/" },
+      { name: "Cloudflare", logo: svglLogos.cloudflare, href: "https://www.cloudflare.com/" },
+      { name: "Google Drive", logo: svglLogos.googleDrive, href: "https://drive.google.com/" },
+      { name: "OneDrive", logo: svglLogos.oneDrive, href: "https://onedrive.live.com/" },
+      { name: "Notion", logo: svglLogos.notion, href: "https://www.notion.so/" },
+      { name: "Open WebUI", logo: svglLogos.openWebUi, href: "https://openwebui.com/" },
+      { name: "Bitwarden", logo: svglLogos.bitwarden, href: "https://bitwarden.com/" },
+      { name: "Dokploy", logo: svglLogos.dokploy, href: "https://dokploy.com/" },
+      { name: "Coolify", logo: svglLogos.coolify, href: "https://coolify.io/" },
+      { name: "Portainer", logo: svglLogos.portainer, href: "https://www.portainer.io/" },
+      { name: "GLPI", logo: svglLogos.glpi, href: "https://glpi-project.org/" },
+      { name: "Odoo", logo: svglLogos.odoo, href: "https://www.odoo.com/" },
+    ],
+  },
 ]
 
-const carouselLoop = [...carouselBrands, ...carouselBrands]
+const carouselLoopFor = (brands: typeof carouselRows[number]["brands"]) => [...brands, ...brands]
 
 const sectionLinks = [
   { number: "01", title: "Perfil personal", text: "La forma en que conecto negocio, operación y tecnología.", href: "#sobre-mi", icon: "ph:user-circle-bold" },
@@ -117,6 +188,11 @@ const syncTheme = () => {
 const logoFor = (item: { logo?: BrandLogo }) => {
   if (!item.logo) return ""
   return typeof item.logo === "string" ? item.logo : isDarkTheme.value ? item.logo.dark : item.logo.light
+}
+const scrollCarousel = (event: WheelEvent) => {
+  if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
+  event.preventDefault()
+  ;(event.currentTarget as HTMLElement).scrollLeft += event.deltaY
 }
 
 onMounted(() => {
@@ -266,12 +342,16 @@ const toolkit: Tool[] = [
   { name: "Power Automate", icon: "ph:lightning-bold", group: "Automatización e IA" },
   { name: "Ollama", icon: "ph:brain-bold", group: "Automatización e IA" },
   { name: "Whisper", icon: "ph:waveform-bold", group: "Automatización e IA" },
+  { name: "Whisper-X", icon: "ph:waveform-bold", group: "Automatización e IA" },
   { name: "Codex", icon: "ph:sparkle-bold", group: "Automatización e IA", featured: true },
   { name: "Claude AI", icon: "ph:robot-bold", group: "Automatización e IA", featured: true },
   { name: "Claude Code", icon: "ph:code-block-bold", group: "Automatización e IA", featured: true },
+  { name: "Anthropic", icon: "ph:robot-bold", group: "Automatización e IA", featured: true },
+  { name: "ChatGPT", icon: "ph:chat-circle-dots-bold", group: "Automatización e IA", featured: true },
+  { name: "Gemini", icon: "ph:sparkle-bold", group: "Automatización e IA", featured: true },
   { name: "GPT-OSS", icon: "ph:brain-bold", group: "Automatización e IA" },
   { name: "Gemma / Mistral / DeepSeek", icon: "ph:circles-three-plus-bold", group: "Automatización e IA" },
-  { name: "Antigravity", icon: "ph:planet-bold", group: "Automatización e IA" },
+  { name: "Google Antigravity", icon: "ph:planet-bold", group: "Automatización e IA" },
   { name: "Google Flow", icon: "ph:film-script-bold", group: "Automatización e IA" },
   { name: "Veo 3", icon: "ph:video-camera-bold", group: "Automatización e IA" },
   { name: "Whisk", icon: "ph:magic-wand-bold", group: "Automatización e IA" },
@@ -284,6 +364,9 @@ const toolkit: Tool[] = [
   { name: "Bruno", icon: "ph:flask-bold", group: "Integración y operación" },
   { name: "Teams", icon: "ph:users-three-bold", group: "Integración y operación" },
   { name: "Google Workspace", icon: "ph:google-logo-bold", group: "Integración y operación" },
+  { name: "Google Drive", icon: "ph:google-logo-bold", group: "Integración y operación" },
+  { name: "OneDrive", icon: "ph:cloud-bold", group: "Integración y operación" },
+  { name: "Notion", icon: "ph:notebook-bold", group: "Integración y operación" },
   { name: "Microsoft 365", icon: "ph:microsoft-outlook-logo-bold", group: "Integración y operación" },
   { name: "Telegram API", icon: "ph:telegram-logo-bold", group: "Integración y operación" },
   { name: "Anyway / Keos", icon: "ph:chat-circle-dots-bold", group: "Integración y operación" },
@@ -340,12 +423,16 @@ const toolkitLevelMap: Record<string, KnowledgeLevel> = {
   "Power Automate": "Básico",
   Ollama: "Medio",
   Whisper: "Medio",
+  "Whisper-X": "Medio",
   Codex: "Medio",
   "Claude AI": "Medio",
   "Claude Code": "Medio",
+  Anthropic: "Medio",
+  ChatGPT: "Avanzado",
+  Gemini: "Medio",
   "GPT-OSS": "Avanzado",
   "Gemma / Mistral / DeepSeek": "Medio",
-  Antigravity: "Avanzado",
+  "Google Antigravity": "Avanzado",
   "Google Flow": "Avanzado",
   "Veo 3": "Avanzado",
   Whisk: "Avanzado",
@@ -358,6 +445,9 @@ const toolkitLevelMap: Record<string, KnowledgeLevel> = {
   Bruno: "Avanzado",
   Teams: "Medio",
   "Google Workspace": "Medio",
+  "Google Drive": "Medio",
+  OneDrive: "Medio",
+  Notion: "Medio",
   "Microsoft 365": "Medio",
   "Telegram API": "Avanzado",
   "Anyway / Keos": "Avanzado",
@@ -393,7 +483,6 @@ const toolkitLogoMap: Record<string, BrandLogo> = {
   Bootstrap: svglLogos.bootstrap,
   "SQL Server": svglLogos.sqlServer,
   PostgreSQL: svglLogos.postgresql,
-  "Oracle Database": svglLogos.oracle,
   Supabase: svglLogos.supabase,
   Qdrant: svglLogos.qdrant,
   Docker: svglLogos.docker,
@@ -410,7 +499,16 @@ const toolkitLogoMap: Record<string, BrandLogo> = {
   "Visual Studio Code": svglLogos.visualStudioCode,
   Teams: svglLogos.teams,
   Ollama: svglLogos.ollama,
+  "Whisper-X": svglLogos.whisperX,
   "Git / GitHub": svglLogos.git,
+  Anthropic: svglLogos.anthropic,
+  ChatGPT: svglLogos.chatgpt,
+  Gemini: svglLogos.gemini,
+  "Google Antigravity": svglLogos.antigravity,
+  "Google Drive": svglLogos.googleDrive,
+  OneDrive: svglLogos.oneDrive,
+  Notion: svglLogos.notion,
+  Cloudflare: svglLogos.cloudflare,
 }
 
 const toolkitDescriptionMap: Record<string, string> = {
@@ -439,15 +537,23 @@ const toolkitDescriptionMap: Record<string, string> = {
   "Power Automate": "Automatización de tareas operativas dentro del ecosistema de Microsoft 365.",
   Ollama: "Ejecución local de modelos de lenguaje para conservar control sobre datos y operación.",
   Whisper: "Transcripción de audio para bots, atención continua y procesamiento automático de solicitudes.",
+  "Whisper-X": "Transcripción y alineación de audio para automatizar la lectura y el procesamiento de voz.",
   Codex: "Agente de ingeniería para explorar, implementar, probar y revisar cambios de software.",
   "Claude AI": "Análisis, redacción y razonamiento asistido aplicado a desarrollo y procesos empresariales.",
   "Claude Code": "Asistente de programación para trabajar con proyectos completos desde la terminal.",
+  Anthropic: "Modelos y herramientas de IA para razonamiento, análisis y automatización asistida.",
+  ChatGPT: "Asistencia generativa para explorar ideas, construir soluciones y acelerar el trabajo técnico.",
+  Gemini: "Modelos multimodales de Google para investigación, programación y automatización.",
+  "Google Antigravity": "Entorno agentic de Google para coordinar agentes y construir software con contexto.",
   Postman: "Diseño, prueba y documentación de APIs antes de integrarlas o llevarlas a producción.",
   Apidog: "Diseño colaborativo, pruebas y documentación integral del ciclo de vida de una API.",
   Bruno: "Colecciones de API versionables junto al código para pruebas repetibles y transparentes.",
   Denarius: "Integración con Core Bancario para consultas, validaciones y procesamiento transaccional.",
   Biometrik: "Validación de identidad mediante huella dactilar y reconocimiento facial conectados por API.",
   "Webhooks / REST APIs": "Puentes seguros entre sistemas internos, proveedores y plataformas financieras.",
+  "Google Drive": "Almacenamiento y colaboración de documentos conectado con procesos y automatizaciones.",
+  OneDrive: "Archivos y colaboración dentro del ecosistema Microsoft 365.",
+  Notion: "Documentación, conocimiento y coordinación de trabajo para equipos y proyectos.",
   Docker: "Entornos reproducibles para empaquetar, desplegar y operar aplicaciones y servicios.",
   Cloudflare: "Protección, entrega y publicación de aplicaciones mediante servicios de red y edge.",
   IIS: "Publicación, configuración y soporte de aplicaciones empresariales dentro de infraestructura Windows.",
@@ -549,6 +655,8 @@ const copySummary = async () => {
             <div class="proof-item proof-item--sky"><Icon name="ph:map-pin-line-bold" aria-hidden="true" /><span><strong>Ecuador</strong>base profesional</span></div>
             <div class="proof-item proof-item--emerald"><Icon name="ph:circles-four-bold" aria-hidden="true" /><span><strong>360°</strong>visión de punta a punta</span></div>
           </div>
+        <div class="hero-visual" aria-label="Retrato y ecosistema tecnológico" data-reveal style="--reveal-delay: 120ms">
+        </div>
         </div>
 
         <div class="hero-visual" aria-label="Retrato y ecosistema tecnológico" data-reveal style="--reveal-delay: 120ms">
@@ -567,9 +675,6 @@ const copySummary = async () => {
           </div>
 
           <div class="hero-float-card hero-float-card--role">
-            <span class="hero-card-icon hero-card-icon--cyan"><Icon name="ph:brackets-curly-bold" aria-hidden="true" /></span>
-            <span><small>Perfil</small><strong>Ingeniero de software</strong></span>
-          </div>
           <div class="hero-float-card hero-float-card--years">
             <strong>11+</strong><span>años creando<br />soluciones reales</span>
           </div>
@@ -578,6 +683,7 @@ const copySummary = async () => {
             <span><small>Enfoque</small><strong>Automatización e IA</strong></span>
           </div>
         </div>
+      </div>
       </div>
       <div class="hero-wave" aria-hidden="true" />
     </section>
@@ -589,12 +695,19 @@ const copySummary = async () => {
           <span>Desarrollo · datos · automatización · IA</span>
         </div>
         <div class="tech-marquee" aria-label="Carrusel de tecnologías">
-          <div class="tech-marquee-track">
-            <a v-for="(brand, index) in carouselLoop" :key="`${brand.name}-${index}`" class="tech-marquee-item" :href="brand.href" target="_blank" rel="noreferrer" :aria-label="`Visitar el sitio oficial de ${brand.name}`">
-              <img :src="logoFor(brand)" :alt="`${brand.name} logo`" loading="eager" />
-              <strong>{{ brand.name }}</strong>
-              <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
-            </a>
+          <div class="tech-marquee-stack">
+            <div v-for="(row, rowIndex) in carouselRows" :key="row.label" class="tech-marquee-row">
+              <span class="tech-marquee-label">{{ row.label }}</span>
+              <div class="tech-marquee" :aria-label="`Carrusel de ${row.label}`" @wheel="scrollCarousel">
+                <div class="tech-marquee-track" :class="{ 'tech-marquee-track--reverse': rowIndex % 2 === 1 }">
+                  <a v-for="(brand, index) in carouselLoopFor(row.brands)" :key="`${row.label}-${brand.name}-${index}`" class="tech-marquee-item" :href="brand.href" target="_blank" rel="noreferrer" :aria-label="`Visitar el sitio oficial de ${brand.name}`">
+                    <img :src="logoFor(brand)" :alt="`${brand.name} logo`" loading="lazy" />
+                    <strong>{{ brand.name }}</strong>
+                    <Icon name="ph:arrow-up-right-bold" aria-hidden="true" />
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -611,8 +724,7 @@ const copySummary = async () => {
         </div>
         <div class="route-grid">
           <a v-for="(link, index) in sectionLinks" :key="link.href" :href="link.href" class="route-card" data-reveal :style="{ '--reveal-delay': `${index * 45}ms` }">
-            <span class="route-card-top"><span>{{ link.number }}</span><Icon :name="link.icon" aria-hidden="true" /></span>
-            <strong>{{ link.title }}</strong>
+            <span class="route-card-top"><Icon :name="link.icon" aria-hidden="true" /><strong>{{ link.title }}</strong></span>
             <span>{{ link.text }}</span>
             <Icon class="route-card-arrow" name="ph:arrow-up-right-bold" aria-hidden="true" />
           </a>
@@ -622,10 +734,10 @@ const copySummary = async () => {
 
     <section id="sobre-mi" class="section section-light" aria-labelledby="about-title">
       <div class="container">
-        <div class="section-heading"><div><p class="section-kicker">01 · sobre mí</p><h2 id="about-title">Traduzco problemas de negocio en <span>software que responde.</span></h2></div><p>La mejor solución técnica es la que mejora el trabajo de las personas y sigue funcionando cuando el contexto cambia.</p></div>
+        <div class="section-heading"><div><p class="section-kicker">Sobre mí</p><h2 id="about-title">Traduzco problemas de negocio en <span>software que responde.</span></h2></div><p>La mejor solución técnica es la que mejora el trabajo de las personas y sigue funcionando cuando el contexto cambia.</p></div>
         <div class="about-layout" data-reveal>
           <p class="about-lead">Mi trabajo vive en la intersección entre <em>producto, operación y tecnología.</em></p>
-          <div class="about-copy"><p>He participado en todo el ciclo: entender el problema, diseñar la arquitectura, construir la experiencia, conectar sistemas, publicar la aplicación y acompañarla en producción.</p><p>Mi especialidad es hacer que sistemas críticos - financieros, de identidad, mensajería y soporte - se comuniquen con seguridad y claridad.</p><div class="about-pills"><span v-for="pill in ['Desarrollo integral', 'Arquitectura API', 'Automatización', 'IA autohospedada', 'Seguridad aplicada']" :key="pill" class="pill"><Icon name="ph:check-circle-bold" aria-hidden="true" />{{ pill }}</span></div><div class="about-facts"><div><span>Base</span><strong>Quito, Ecuador</strong></div><div><span>Perfil</span><strong>Ingeniero de Sistemas</strong></div><div><span>Enfoque</span><strong>Software · automatización · IA</strong></div><div><span>Contacto</span><strong>Correo · WhatsApp · LinkedIn</strong></div></div></div>
+          <div class="about-copy"><p>He participado en todo el ciclo: entender el problema, diseñar la arquitectura, construir la experiencia, conectar sistemas, publicar la aplicación y acompañarla en producción.</p><p>Mi especialidad es hacer que sistemas críticos - financieros, de identidad, mensajería y soporte - se comuniquen con seguridad y claridad.</p><div class="about-pills"><span v-for="pill in ['Desarrollo integral', 'Arquitectura API', 'Automatización', 'IA autohospedada', 'Seguridad aplicada']" :key="pill" class="pill"><Icon name="ph:check-circle-bold" aria-hidden="true" />{{ pill }}</span></div></div>
         </div>
         <div class="metric-strip" data-reveal><div v-for="(stat, index) in stats" :key="stat.value" class="metric" :style="{ '--reveal-delay': `${index * 70}ms` }"><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></div></div>
       </div>
@@ -635,8 +747,8 @@ const copySummary = async () => {
       <div class="container">
         <div class="technology-heading" data-reveal>
           <div class="technology-heading-copy">
-            <p class="section-kicker">02 · tecnologías y especialidades</p>
-            <h2 id="toolkit-title">Tecnologías que <span>conozco de verdad.</span></h2>
+            <p class="section-kicker">Tecnologías y especialidades</p>
+            <h2 id="toolkit-title">Tecnologías que <span>conozco.</span></h2>
             <p>No es una lista de moda: son herramientas con las que he diseñado, integrado, desplegado, depurado y mantenido soluciones empresariales.</p>
           </div>
           <div class="toolkit-level-legend" aria-label="Niveles de conocimiento">
@@ -656,15 +768,16 @@ const copySummary = async () => {
             <div class="technology-card-grid">
               <article v-for="(tool, index) in toolkitWithLogos.filter((item) => item.group === group)" :key="tool.name" class="technology-card" :class="{ 'technology-card--featured': tool.featured }" data-reveal :style="{ '--reveal-delay': `${Math.min(index, 8) * 35}ms` }">
                 <div class="technology-card-top">
-                  <span class="technology-card-icon">
-                    <img v-if="tool.logo" :src="logoFor(tool)" :alt="`${tool.name} logo`" loading="lazy" />
-                    <Icon v-else :name="tool.icon" aria-hidden="true" />
-                  </span>
+                  <div class="technology-card-identity">
+                    <span class="technology-card-icon">
+                      <img v-if="tool.logo" :src="logoFor(tool)" :alt="`${tool.name} logo`" loading="lazy" />
+                      <Icon v-else :name="tool.icon" aria-hidden="true" />
+                    </span>
+                    <h4>{{ tool.name }}</h4>
+                  </div>
                   <small class="tool-level" :class="`tool-level--${levelClass(tool.level)}`">{{ tool.level }}</small>
                 </div>
-                <h4>{{ tool.name }}</h4>
                 <p>{{ tool.description }}</p>
-                <a v-if="tool.href" class="technology-card-link" :href="tool.href" target="_blank" rel="noreferrer" :aria-label="`Visitar el sitio oficial de ${tool.name}`">Sitio oficial <Icon name="ph:arrow-up-right-bold" aria-hidden="true" /></a>
               </article>
             </div>
           </section>
@@ -674,24 +787,23 @@ const copySummary = async () => {
 
     <section class="section section-light" aria-labelledby="focus-title">
       <div class="container">
-        <div class="section-heading"><div><p class="section-kicker">03 · cómo aporto</p><h2 id="focus-title">De la idea a una solución <span>operable.</span></h2></div><p>Una mirada integral: la tecnología tiene que resolver hoy sin convertirse en el problema de mañana.</p></div>
+        <div class="section-heading"><div><p class="section-kicker">Cómo aporto</p><h2 id="focus-title">De la idea a una solución <span>operable.</span></h2></div><p>Una mirada integral: la tecnología tiene que resolver hoy sin convertirse en el problema de mañana.</p></div>
         <div class="focus-showcase">
           <figure class="focus-visual" data-reveal>
             <img src="/images/ecosistema-tecnologico-v1.png" alt="Ilustración tridimensional de un ecosistema conectado de software, datos, seguridad e inteligencia artificial" loading="lazy" />
             <figcaption><span><Icon name="ph:sparkle-bold" aria-hidden="true" /> Ecosistema conectado</span><strong>Datos, identidad, automatización e IA trabajando como una sola plataforma.</strong></figcaption>
           </figure>
-          <div class="focus-grid"><article v-for="(area, index) in focusAreas" :key="area.number" class="focus-card" data-reveal :style="{ '--reveal-delay': `${index * 80}ms` }"><span class="focus-number">{{ area.number }}</span><Icon :name="area.icon" aria-hidden="true" /><h3>{{ area.title }}</h3><p>{{ area.text }}</p></article></div>
+          <div class="focus-grid"><article v-for="(area, index) in focusAreas" :key="area.number" class="focus-card" data-reveal :style="{ '--reveal-delay': `${index * 80}ms` }"><div class="focus-card-heading"><Icon :name="area.icon" aria-hidden="true" /><h3>{{ area.title }}</h3></div><p>{{ area.text }}</p></article></div>
         </div>
       </div>
     </section>
 
     <section id="proyectos" class="section section-dark" aria-labelledby="projects-title">
       <div class="container">
-        <div class="section-heading"><div><p class="section-kicker">04 · proyectos destacados</p><h2 id="projects-title">Problemas reales, <span>impacto medible.</span></h2></div><p>Una selección del tipo de sistemas, integraciones y automatizaciones que he llevado a producción.</p></div>
+        <div class="section-heading"><div><p class="section-kicker">Proyectos destacados</p><h2 id="projects-title">Problemas reales, <span>impacto medible.</span></h2></div><p>Una selección del tipo de sistemas, integraciones y automatizaciones que he llevado a producción.</p></div>
         <div class="project-bento">
           <article v-for="(project, index) in projects" :key="project.id" class="project-card" data-reveal :style="{ '--reveal-delay': `${Math.min(index, 5) * 55}ms` }">
-            <div class="project-card-top"><span class="project-index">{{ project.index }}</span><span class="project-card-icon"><Icon :name="project.icon" aria-hidden="true" /></span></div>
-            <h3 class="project-title">{{ project.title }}</h3>
+            <div class="project-card-top"><span class="project-card-icon"><Icon :name="project.icon" aria-hidden="true" /></span><h3 class="project-title">{{ project.title }}</h3></div>
             <p>{{ project.description }}</p>
             <div class="project-tags"><span v-for="tag in project.tags" :key="tag">{{ tag }}</span></div>
           </article>
@@ -701,7 +813,7 @@ const copySummary = async () => {
 
     <section id="trayectoria" class="section section-light" aria-labelledby="timeline-title">
       <div class="container">
-        <div class="section-heading"><div><p class="section-kicker">05 · trayectoria</p><h2 id="timeline-title">Más de una década <span>aprendiendo en producción.</span></h2></div><p>Experiencia cercana al negocio, al usuario y a la realidad operativa de una institución financiera.</p></div>
+        <div class="section-heading"><div><p class="section-kicker">Trayectoria</p><h2 id="timeline-title">Más de una década <span>aprendiendo en producción.</span></h2></div><p>Experiencia cercana al negocio, al usuario y a la realidad operativa de una institución financiera.</p></div>
         <div class="timeline" data-reveal><article v-for="item in timeline" :key="item.date" class="timeline-item"><span class="timeline-marker" aria-hidden="true" /><div class="timeline-date">{{ item.date }}</div><div class="timeline-content"><h3>{{ item.role }}</h3><h4>{{ item.company }}</h4><p>{{ item.description }}</p><div class="timeline-points"><span v-for="point in item.points" :key="point">{{ point }}</span></div></div></article></div>
       </div>
     </section>
@@ -709,21 +821,21 @@ const copySummary = async () => {
     <section class="section section-light" aria-label="Formación, referencias e intereses">
       <div class="container profile-extras">
         <article id="formacion" class="profile-panel" data-reveal>
-          <div class="profile-panel-heading"><span class="section-kicker">06 · formación</span><Icon name="ph:graduation-cap-bold" aria-hidden="true" /></div>
+          <div class="profile-panel-heading"><span class="section-kicker">Formación</span><Icon name="ph:graduation-cap-bold" aria-hidden="true" /></div>
           <h2>La base para <span>seguir aprendiendo.</span></h2>
           <div class="profile-list">
             <div v-for="item in education" :key="item.title" class="profile-list-item"><Icon :name="item.icon" aria-hidden="true" /><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></div>
           </div>
         </article>
         <article id="referencias" class="profile-panel profile-panel--accent" data-reveal style="--reveal-delay: 90ms">
-          <div class="profile-panel-heading"><span class="section-kicker">07 · referencias</span><Icon name="ph:seal-check-bold" aria-hidden="true" /></div>
+          <div class="profile-panel-heading"><span class="section-kicker">Referencias</span><Icon name="ph:seal-check-bold" aria-hidden="true" /></div>
           <h2>Confianza construida <span>en producción.</span></h2>
           <div class="profile-list">
             <div v-for="item in references" :key="item.title" class="profile-list-item"><Icon :name="item.icon" aria-hidden="true" /><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></div>
           </div>
         </article>
         <article id="intereses" class="profile-panel" data-reveal style="--reveal-delay: 180ms">
-          <div class="profile-panel-heading"><span class="section-kicker">08 · intereses</span><Icon name="ph:compass-tool-bold" aria-hidden="true" /></div>
+          <div class="profile-panel-heading"><span class="section-kicker">Intereses</span><Icon name="ph:compass-tool-bold" aria-hidden="true" /></div>
           <h2>Lo que me mueve a <span>seguir construyendo.</span></h2>
           <div class="profile-list">
             <div v-for="item in interests" :key="item.title" class="profile-list-item"><Icon :name="item.icon" aria-hidden="true" /><div><h3>{{ item.title }}</h3><p>{{ item.detail }}</p></div></div>
@@ -735,7 +847,7 @@ const copySummary = async () => {
     <section id="contacto" class="contact-section" aria-labelledby="contact-title">
       <div class="container contact-box" data-reveal>
         <div>
-          <p class="section-kicker">09 · contacto</p>
+          <p class="section-kicker">Contacto</p>
           <h2 id="contact-title">¿Qué sistema podemos hacer <em>más inteligente?</em></h2>
           <p class="contact-copy">Si el reto cruza software, operación, integración o IA, conversemos. Puedo ayudarte a aterrizar el problema, identificar el camino y construir una solución que se pueda sostener.</p>
         </div>
@@ -747,9 +859,9 @@ const copySummary = async () => {
             <span class="contact-value">Quito, Ecuador · disponible para proyectos de software, automatización e IA.</span>
           </div>
           <div class="contact-buttons">
-            <a class="email-button" href="mailto:afyambaa@outlook.com"><Icon name="ph:envelope-simple-bold" mode="svg" aria-hidden="true" /> Escribir por correo</a>
-            <a class="contact-social-button" href="https://wa.me/593958888872" target="_blank" rel="noreferrer"><Icon name="ph:whatsapp-logo-bold" mode="svg" aria-hidden="true" /> WhatsApp</a>
-            <a class="contact-social-button" href="https://www.linkedin.com/in/alex-yamba-69913a187/" target="_blank" rel="noreferrer"><Icon name="ph:linkedin-logo-bold" mode="svg" aria-hidden="true" /> LinkedIn</a>
+            <a class="email-button" href="mailto:afyambaa@outlook.com" aria-label="Enviar correo profesional" title="Enviar correo profesional"><img class="contact-brand-icon" :src="svglLogos.outlook" alt="" /></a>
+            <a class="contact-social-button" href="https://wa.me/593958888872" target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp" title="Contactar por WhatsApp"><img class="contact-brand-icon" :src="svglLogos.whatsapp" alt="" /></a>
+            <a class="contact-social-button" href="https://www.linkedin.com/in/alex-yamba-69913a187/" target="_blank" rel="noreferrer" aria-label="Abrir perfil de LinkedIn" title="Abrir perfil de LinkedIn"><img class="contact-brand-icon" :src="svglLogos.linkedin" alt="" /></a>
           </div>
           <button class="copy-button" type="button" @click="copySummary"><Icon :name="copied ? 'ph:check-bold' : 'ph:copy-bold'" aria-hidden="true" />{{ copied ? 'Resumen copiado' : 'Copiar mi resumen' }}</button>
           <span class="copy-status" aria-live="polite">{{ copied ? 'Listo para compartir.' : 'Una síntesis de mi perfil en tu portapapeles.' }}</span>

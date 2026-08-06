@@ -11,6 +11,13 @@ useHead({
 
 type Level = "Avanzado" | "Medio" | "Básico"
 
+const cvLogos = {
+  pdf: "https://api.iconify.design/simple-icons/adobeacrobatreader.svg?color=%23EC1C24",
+  outlook: "https://api.iconify.design/simple-icons/microsoftoutlook.svg?color=%230078D4",
+  whatsapp: "https://cdn.simpleicons.org/whatsapp/25D366",
+  linkedin: "https://svgl.app/library/linkedin.svg",
+}
+
 const experience = [
   {
     role: "Analista de Tecnología e Información",
@@ -186,7 +193,6 @@ const projects = [
   },
 ]
 
-const printResume = () => window.print()
 </script>
 
 <template>
@@ -197,10 +203,10 @@ const printResume = () => window.print()
           <Icon name="ph:arrow-left-bold" aria-hidden="true" />
           Volver al portafolio
         </NuxtLink>
-        <button class="cv-print-button" type="button" @click="printResume">
-          <Icon name="ph:printer-bold" aria-hidden="true" />
-          Imprimir o guardar en PDF
-        </button>
+        <a class="cv-print-button" href="/documents/hoja-de-vida-alex-fabian-yamba-auqui.pdf" download>
+          <img class="cv-brand-icon" :src="cvLogos.pdf" alt="" />
+          Descargar hoja de vida en PDF
+        </a>
       </div>
 
       <header class="cv-hero-panel">
@@ -213,9 +219,9 @@ const printResume = () => window.print()
           <h2><Icon name="ph:code-bold" aria-hidden="true" /> Analista de Tecnología e Información</h2>
           <p class="cv-summary">Ingeniero de Sistemas con más de 11 años de experiencia en el sector financiero. Especialista en arquitecturas web, integración de APIs con Core Bancario, automatización inteligente, seguridad antifraude e infraestructura local de inteligencia artificial.</p>
           <div class="cv-contact-list" aria-label="Datos de contacto">
-            <a href="mailto:afyambaa@outlook.com"><Icon name="ph:envelope-simple-bold" mode="svg" aria-hidden="true" /> afyambaa@outlook.com</a>
-            <a href="https://wa.me/593958888872" target="_blank" rel="noreferrer"><Icon name="ph:whatsapp-logo-bold" mode="svg" aria-hidden="true" /> 095 888 8872</a>
-            <a href="https://www.linkedin.com/in/alex-yamba-69913a187/" target="_blank" rel="noreferrer"><Icon name="ph:linkedin-logo-bold" mode="svg" aria-hidden="true" /> LinkedIn</a>
+            <a href="mailto:afyambaa@outlook.com"><img class="cv-brand-icon" :src="cvLogos.outlook" alt="" /> afyambaa@outlook.com</a>
+            <a href="https://wa.me/593958888872" target="_blank" rel="noreferrer"><img class="cv-brand-icon" :src="cvLogos.whatsapp" alt="" /> 095 888 8872</a>
+            <a href="https://www.linkedin.com/in/alex-yamba-69913a187/" target="_blank" rel="noreferrer"><img class="cv-brand-icon" :src="cvLogos.linkedin" alt="" /> LinkedIn</a>
             <span><Icon name="ph:map-pin-bold" mode="svg" aria-hidden="true" /> Quito, Ecuador</span>
           </div>
         </div>
