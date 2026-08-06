@@ -21,9 +21,9 @@ export default defineNuxtConfig({
         { property: "og:type", content: "website" },
       ],
       link: [
-        { rel: "icon", type: "image/png", href: "/favicon.png" },
-        { rel: "shortcut icon", href: "/favicon.ico" },
-        { rel: "apple-touch-icon", href: "/favicon.png" },
+        { rel: "icon", type: "image/png", href: "/favicon.png?v=2" },
+        { rel: "shortcut icon", href: "/favicon.ico?v=2" },
+        { rel: "apple-touch-icon", href: "/favicon.png?v=2" },
       ],
     },
   },

@@ -203,7 +203,7 @@ body,
   width: 42px;
   height: 42px;
   border: 1px solid color-mix(in srgb, var(--cyan) 55%, var(--line));
-  border-radius: 13px;
+  border-radius: 50%;
   background: var(--surface);
   box-shadow: 0 8px 20px color-mix(in srgb, var(--cyan) 16%, transparent);
   transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
