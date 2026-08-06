@@ -3266,6 +3266,9 @@ h2 span {
   width: 90px;
   height: 102px;
   filter: drop-shadow(0 12px 12px color-mix(in srgb, #061b31 42%, transparent));
+  transform-origin: center bottom;
+  animation: chatbot-float 5.2s ease-in-out infinite;
+  will-change: transform;
 }
 
 .chatbot-robot-art img {
@@ -3595,6 +3598,17 @@ html.has-js .hero-console[data-reveal].is-visible {
 
   50% {
     transform: translate3d(0, -12px, 0) rotate(4deg);
+  }
+}
+
+@keyframes chatbot-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+
+  50% {
+    transform: translate3d(0, -7px, 0) rotate(1.5deg);
   }
 }
 

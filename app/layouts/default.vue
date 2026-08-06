@@ -14,6 +14,7 @@ const chatDraft = ref("")
 const chatSending = ref(false)
 const chatSessionId = ref("")
 const chatMessagesEl = ref<HTMLElement | null>(null)
+const chatInputEl = ref<HTMLInputElement | null>(null)
 const chatMessages = ref<ChatMessage[]>([
   {
     role: "assistant",
@@ -76,6 +77,12 @@ const scrollChatToBottom = (behavior: ScrollBehavior = "smooth") => {
   })
 }
 
+const focusChatInput = () => {
+  nextTick(() => {
+    chatInputEl.value?.focus({ preventScroll: true })
+  })
+}
+
 const sendChatMessage = async () => {
   const question = chatDraft.value.trim()
   if (!question || chatSending.value) return
@@ -108,6 +115,7 @@ const sendChatMessage = async () => {
   } finally {
     chatSending.value = false
     scrollChatToBottom()
+    focusChatInput()
   }
 }
 
@@ -129,7 +137,10 @@ watch(() => route.hash, () => {
 })
 
 watch(chatOpen, (isOpen) => {
-  if (isOpen) scrollChatToBottom("auto")
+  if (isOpen) {
+    scrollChatToBottom("auto")
+    focusChatInput()
+  }
 })
 
 watch(chatMessages, () => {
@@ -250,7 +261,7 @@ watch(chatMessages, () => {
 
           <form class="chatbot-form" @submit.prevent="sendChatMessage">
             <label class="sr-only" for="ay-chat-input">Escribe tu pregunta</label>
-            <input id="ay-chat-input" v-model="chatDraft" type="text" autocomplete="off" placeholder="¿Qué quieres saber sobre mi experiencia?" :disabled="chatSending" />
+            <input ref="chatInputEl" id="ay-chat-input" v-model="chatDraft" type="text" autocomplete="off" placeholder="¿Qué quieres saber sobre mi experiencia?" :disabled="chatSending" />
             <button class="chatbot-send" type="submit" aria-label="Enviar pregunta" :disabled="chatSending || !chatDraft.trim()">
               <Icon name="ph:paper-plane-tilt-bold" aria-hidden="true" />
             </button>
