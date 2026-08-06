@@ -19,6 +19,9 @@ onMounted(async () => {
     camera.position.z = 6.8
 
     const cluster = new THREE.Group()
+    // Keep the orbit system visually centered on the portrait instead of the
+    // full-height visual column, whose lower breathing room is intentional.
+    cluster.position.y = 0.42
     scene.add(cluster)
 
     const shellGeometry = new THREE.IcosahedronGeometry(1.62, 2)

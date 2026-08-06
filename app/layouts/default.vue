@@ -4,6 +4,21 @@ const menuOpen = ref(false)
 const isScrolled = ref(false)
 const isDark = ref(false)
 const themeStorageKey = "portfolio-theme-v2"
+const chatApiUrl = "/api/professional-chat"
+
+type ChatMessage = { role: "user" | "assistant"; text: string }
+
+const showChatbot = computed(() => route.path === "/")
+const chatOpen = ref(false)
+const chatDraft = ref("")
+const chatSending = ref(false)
+const chatSessionId = ref("")
+const chatMessages = ref<ChatMessage[]>([
+  {
+    role: "assistant",
+    text: "Hola, soy Alex. Pregúntame por mi experiencia, proyectos, tecnologías o especialidades.",
+  },
+])
 
 const navItems = [
   { label: "Ruta", href: "#ruta" },
@@ -27,9 +42,68 @@ const toggleTheme = () => {
   localStorage.setItem(themeStorageKey, isDark.value ? "dark" : "light")
 }
 
+const ensureChatSession = () => {
+  const stored = localStorage.getItem("ay-chat-session")
+  if (stored) {
+    chatSessionId.value = stored
+    return
+  }
+  const generated = `ay-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
+  chatSessionId.value = generated
+  localStorage.setItem("ay-chat-session", generated)
+}
+
+const extractChatText = (payload: unknown): string => {
+  if (typeof payload === "string") return payload.trim()
+  if (Array.isArray(payload)) {
+    return payload.map(extractChatText).find(Boolean) || ""
+  }
+  if (!payload || typeof payload !== "object") return ""
+  const record = payload as Record<string, unknown>
+  for (const key of ["output", "text", "response", "answer", "message", "data", "result"]) {
+    const value = extractChatText(record[key])
+    if (value) return value
+  }
+  return ""
+}
+
+const sendChatMessage = async () => {
+  const question = chatDraft.value.trim()
+  if (!question || chatSending.value) return
+  if (!chatSessionId.value) ensureChatSession()
+
+  chatMessages.value.push({ role: "user", text: question })
+  chatDraft.value = ""
+  chatSending.value = true
+
+  try {
+    const payload = await $fetch(chatApiUrl, {
+      method: "POST",
+      body: {
+        action: "sendMessage",
+        sessionId: chatSessionId.value,
+        chatInput: question,
+      },
+    })
+    const answer = extractChatText(payload)
+    chatMessages.value.push({
+      role: "assistant",
+      text: answer || "No pude encontrar una respuesta en este momento. Puedes escribirme por correo para continuar.",
+    })
+  } catch {
+    chatMessages.value.push({
+      role: "assistant",
+      text: "Ahora no puedo responder. Inténtalo nuevamente en unos minutos o escríbeme por correo.",
+    })
+  } finally {
+    chatSending.value = false
+  }
+}
+
 onMounted(() => {
   localStorage.removeItem("portfolio-theme")
   isDark.value = localStorage.getItem(themeStorageKey) === "dark"
+  ensureChatSession()
   applyTheme()
   updateScroll()
   window.addEventListener("scroll", updateScroll, { passive: true })
@@ -129,5 +203,48 @@ watch(() => route.hash, () => {
         </div>
       </div>
     </footer>
+
+    <aside v-if="showChatbot" class="chatbot" :class="{ 'is-open': chatOpen }" aria-label="Chat profesional de Alex">
+      <Transition name="chatbot-pop">
+        <section v-if="chatOpen" class="chatbot-panel" aria-label="Conversación con Alex">
+          <header class="chatbot-header">
+            <div class="chatbot-header-identity">
+              <span class="chatbot-mini-robot" aria-hidden="true">
+                <img src="/images/ay-chatbot.png" alt="" />
+              </span>
+              <div>
+                <strong>Alex · portafolio profesional</strong>
+                <span>Pregúntame por mi experiencia</span>
+              </div>
+            </div>
+            <button class="chatbot-close" type="button" aria-label="Cerrar chat de Alex" @click="chatOpen = false">
+              <Icon name="ph:x-bold" aria-hidden="true" />
+            </button>
+          </header>
+
+          <div class="chatbot-messages" aria-live="polite">
+            <div v-for="(message, index) in chatMessages" :key="`${message.role}-${index}`" class="chatbot-message" :class="`chatbot-message--${message.role}`">
+              {{ message.text }}
+            </div>
+            <div v-if="chatSending" class="chatbot-message chatbot-message--assistant chatbot-typing">Alex está pensando...</div>
+          </div>
+
+          <form class="chatbot-form" @submit.prevent="sendChatMessage">
+            <label class="sr-only" for="ay-chat-input">Escribe tu pregunta</label>
+            <input id="ay-chat-input" v-model="chatDraft" type="text" autocomplete="off" placeholder="¿Qué quieres saber sobre mi experiencia?" :disabled="chatSending" />
+            <button class="chatbot-send" type="submit" aria-label="Enviar pregunta" :disabled="chatSending || !chatDraft.trim()">
+              <Icon name="ph:paper-plane-tilt-bold" aria-hidden="true" />
+            </button>
+          </form>
+          <p class="chatbot-scope">Respondo solo sobre mi perfil profesional.</p>
+        </section>
+      </Transition>
+
+      <button class="chatbot-launcher" type="button" :aria-expanded="chatOpen" aria-label="Abrir chat de Alex" title="Habla con Alex" @click="chatOpen = !chatOpen">
+        <span class="chatbot-robot-art" aria-hidden="true">
+          <img src="/images/ay-chatbot.png" alt="" />
+        </span>
+      </button>
+    </aside>
   </div>
 </template>
