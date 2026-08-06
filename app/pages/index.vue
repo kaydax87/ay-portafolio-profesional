@@ -639,13 +639,13 @@ const copySummary = async () => {
       <div class="hero-glow hero-glow--two" aria-hidden="true" />
       <div class="container hero-content">
         <div class="hero-copy" data-reveal>
-          <p class="eyebrow"><span class="status-dot" aria-hidden="true" /> Ingeniería de software · IA aplicada</p>
+          <p class="eyebrow"><span class="status-dot" aria-hidden="true" /> Ingeniería de software · Consultoría · Liderazgo técnico · IA aplicada</p>
           <h1 id="intro-title">
             <span class="hero-title-line">Conecto sistemas</span>
             <span class="hero-title-line">complejos con decisiones</span>
             <span class="hero-title-line hero-title-accent">más inteligentes.</span>
           </h1>
-          <p class="hero-intro">Ingeniero de Sistemas con maestría en Desarrollo de Aplicaciones Web y más de 11 años creando software para el sector financiero, automatizando operaciones e integrando plataformas que necesitan hablar entre sí.</p>
+          <p class="hero-intro">Ingeniero de Sistemas, desarrollador full stack, consultor y líder técnico, con maestría en Desarrollo de Aplicaciones Web y más de 11 años transformando problemas de negocio en software, automatizaciones e integraciones que funcionan.</p>
           <div class="hero-actions">
             <a class="btn-primary" href="#proyectos">Explorar proyectos <Icon name="ph:arrow-down-right-bold" aria-hidden="true" /></a>
             <NuxtLink class="btn-secondary" to="/hoja-de-vida">Ver hoja de vida <Icon name="ph:file-text-bold" aria-hidden="true" /></NuxtLink>
@@ -849,7 +849,7 @@ const copySummary = async () => {
         <div>
           <p class="section-kicker">Contacto</p>
           <h2 id="contact-title">¿Qué sistema podemos hacer <em>más inteligente?</em></h2>
-          <p class="contact-copy">Si el reto cruza software, operación, integración o IA, conversemos. Puedo ayudarte a aterrizar el problema, identificar el camino y construir una solución que se pueda sostener.</p>
+          <p class="contact-copy">Si el reto cruza software, operación, integración o IA puedo ayudarte a aterrizar el problema, identificar el camino y construir una solución que se pueda sostener.</p>
         </div>
         <div class="contact-action">
           <div class="contact-details" aria-label="Datos de contacto">
@@ -860,7 +860,7 @@ const copySummary = async () => {
           </div>
           <div class="contact-buttons">
             <a class="email-button" href="mailto:afyambaa@outlook.com" aria-label="Enviar correo profesional" title="Enviar correo profesional"><img class="contact-brand-icon" :src="svglLogos.outlook" alt="" /></a>
-            <a class="contact-social-button" href="https://wa.me/593958888872" target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp" title="Contactar por WhatsApp"><img class="contact-brand-icon" :src="svglLogos.whatsapp" alt="" /></a>
+            <a class="contact-social-button contact-whatsapp-button" href="https://wa.me/593958888872?text=Hola%20Alex%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp" title="Contactar por WhatsApp"><img class="contact-brand-icon" :src="svglLogos.whatsapp" alt="" /></a>
             <a class="contact-social-button" href="https://www.linkedin.com/in/alex-yamba-69913a187/" target="_blank" rel="noreferrer" aria-label="Abrir perfil de LinkedIn" title="Abrir perfil de LinkedIn"><img class="contact-brand-icon" :src="svglLogos.linkedin" alt="" /></a>
           </div>
           <button class="copy-button" type="button" @click="copySummary"><Icon :name="copied ? 'ph:check-bold' : 'ph:copy-bold'" aria-hidden="true" />{{ copied ? 'Resumen copiado' : 'Copiar mi resumen' }}</button>

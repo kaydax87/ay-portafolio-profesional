@@ -5,6 +5,7 @@ const isScrolled = ref(false)
 const isDark = ref(false)
 const themeStorageKey = "portfolio-theme-v2"
 const chatApiUrl = "/api/professional-chat"
+const whatsappContactUrl = "https://wa.me/593958888872?text=Hola%20Alex%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo."
 
 type ChatMessage = { role: "user" | "assistant"; text: string }
 
@@ -235,6 +236,9 @@ watch(chatMessages, () => {
     </footer>
 
     <aside v-if="showChatbot" class="chatbot" :class="{ 'is-open': chatOpen }" aria-label="Chat profesional de Alex">
+      <a v-if="!chatOpen" class="whatsapp-fab" :href="whatsappContactUrl" target="_blank" rel="noopener noreferrer" aria-label="Escríbeme directamente por WhatsApp" title="Escríbeme por WhatsApp">
+        <img src="https://cdn.simpleicons.org/whatsapp/FFFFFF" alt="" />
+      </a>
       <Transition name="chatbot-pop">
         <section v-if="chatOpen" class="chatbot-panel" aria-label="Conversación con Alex">
           <header class="chatbot-header">

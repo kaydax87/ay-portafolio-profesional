@@ -20,6 +20,11 @@ export default defineNuxtConfig({
         { property: "og:description", content: "Sistemas transaccionales, automatización, integraciones e IA aplicada." },
         { property: "og:type", content: "website" },
       ],
+      link: [
+        { rel: "icon", type: "image/png", href: "/favicon.png" },
+        { rel: "shortcut icon", href: "/favicon.ico" },
+        { rel: "apple-touch-icon", href: "/favicon.png" },
+      ],
     },
   },
   css: ["~/assets/css/principal.css"],

@@ -3153,6 +3153,18 @@ h2 span {
   color: var(--contact-ink);
 }
 
+.contact-whatsapp-button,
+.contact-whatsapp-button:hover,
+.contact-whatsapp-button:focus-visible {
+  border-color: #25d366;
+  background: #25d366;
+  color: white;
+}
+
+.contact-whatsapp-button .contact-brand-icon {
+  filter: brightness(0) invert(1);
+}
+
 .copy-status {
   color: color-mix(in srgb, var(--contact-ink) 67%, transparent);
   font-size: 10px;
@@ -3225,6 +3237,34 @@ h2 span {
   right: 18px;
   bottom: 16px;
   z-index: 120;
+}
+
+.whatsapp-fab {
+  position: fixed;
+  right: 122px;
+  bottom: 34px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border: 1px solid #25d366;
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 10px 26px color-mix(in srgb, #0b3146 22%, transparent), 0 0 0 5px color-mix(in srgb, #25d366 24%, transparent);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.whatsapp-fab img {
+  display: block;
+  width: 27px;
+  height: 27px;
+}
+
+.whatsapp-fab:hover,
+.whatsapp-fab:focus-visible {
+  outline: none;
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 14px 30px color-mix(in srgb, #0b3146 28%, transparent), 0 0 0 7px color-mix(in srgb, #25d366 34%, transparent);
 }
 
 .chatbot-launcher {
@@ -3783,6 +3823,11 @@ html.has-js .hero-console[data-reveal].is-visible {
   .chatbot {
     right: 14px;
     bottom: 14px;
+  }
+
+  .whatsapp-fab {
+    right: 14px;
+    bottom: 112px;
   }
 
   .chatbot-launcher {
